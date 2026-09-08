@@ -1,0 +1,196 @@
+<header class="bg-white  shadow-sm sticky top-0 z-50 dark:bg-gray-800 dark:text-white">
+  <div class="container mx-auto px-4">
+    <div class="flex items-center justify-between h-16">
+      
+      <!-- Brand Logo -->
+      <a href="http://localhost:8080" class="text-lg font-bold text-gray-900 hover:text-blue-600 transition-colors dark:text-white">
+        Al Thani Tree
+      </a>
+
+      <!-- Hamburger Button (Visible on Mobile) -->
+      <button 
+        id="mobile-menu-btn" 
+        class="lg:hidden p-2 text-gray-700 hover:text-blue-600 focus:outline-none dark:text-white"
+        aria-label="Toggle Navigation"
+      >
+        <i class="fa-solid fa-bars text-xl" id="menu-icon"></i>
+      </button>
+
+      <!-- Desktop Navigation (Hidden on Mobile) -->
+      <nav class="hidden lg:flex lg:flex-row lg:items-center lg:gap-6">
+        
+        <!-- Family Tree Charts -->
+        <div class="relative group">
+          <button class="flex items-center gap-2 text-sm font-medium text-gray-700 hover:text-blue-600 focus:outline-none transition-colors py-2">
+            <span class="dark:text-white">Family Tree Charts</span>
+            <i class="fa-solid fa-caret-down text-xs transition-transform duration-200 group-hover:rotate-180 dark:text-white"></i>
+          </button>
+          <div class="absolute right-0 w-48 py-2 mt-1 bg-white rounded-lg shadow-xl border border-gray-100 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50 dark:bg-gray-800">
+            <a href="/admin/charts" class="block px-4 py-2 text-sm text-gray-700 hover:bg-blue-50 hover:text-blue-600 transition-colors dark:text-white">Charts</a>
+            <a href="/admin/charts/new" class="block px-4 py-2 text-sm text-gray-700 hover:bg-blue-50 hover:text-blue-600 transition-colors dark:text-white">New</a>
+          </div>
+        </div>
+
+        <a href="/admin/messages" class=" dark:text-white text-gray-700 text-sm font-medium hover:text-blue-600 transition-colors">Messages</a>
+        <a href="/admin/feedbacks" class=" dark:text-white text-gray-700 text-sm font-medium hover:text-blue-600 transition-colors">Feedbacks</a>
+
+        <!-- Users -->
+        <div class="relative group">
+          <button class="flex items-center gap-2 text-sm font-medium text-gray-700 hover:text-blue-600 focus:outline-none transition-colors py-2">
+            <span class="dark:text-white">Users</span>
+            <i class="fa-solid fa-caret-down text-xs transition-transform duration-200 group-hover:rotate-180 dark:text-white"></i>
+          </button>
+          <div class="dark:bg-gray-800 absolute right-0 w-48 py-2 mt-1 bg-white rounded-lg shadow-xl border border-gray-100 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50">
+            <a href="/admin/users" class="block px-4 py-2 text-sm text-gray-700 hover:bg-blue-50 hover:text-blue-600 transition-colors dark:text-white">All</a>
+            <a href="/admin/auths/register" class="block px-4 py-2 text-sm text-gray-700 hover:bg-blue-50 hover:text-blue-600 transition-colors dark:text-white">New</a>
+          </div>
+        </div>
+
+        <!-- Figures -->
+        <div class="relative group">
+          <button class="flex items-center gap-2 text-sm font-medium text-gray-700 hover:text-blue-600 focus:outline-none transition-colors py-2">
+            <span class="dark:text-white">Figures</span>
+            <i class="fa-solid fa-caret-down text-xs transition-transform duration-200 group-hover:rotate-180 dark:text-white"></i>
+          </button>
+          <div class="dark:bg-gray-800 absolute right-0 w-48 py-2 mt-1 bg-white rounded-lg shadow-xl border border-gray-100 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50">
+            <a href="/admin/figures" class="block px-4 py-2 text-sm text-gray-700 hover:bg-blue-50 hover:text-blue-600 transition-colors dark:text-white">All</a>
+            <a href="/admin/figures/new" class="block px-4 py-2 text-sm text-gray-700 hover:bg-blue-50 hover:text-blue-600 transition-colors dark:text-white">New</a>
+          </div>
+        </div>
+
+        <!-- Photos -->
+        <div class="relative group">
+          <button class="flex items-center gap-2 text-sm font-medium text-gray-700 hover:text-blue-600 focus:outline-none transition-colors py-2">
+            <span class="dark:text-white">Photos</span>
+            <i class="fa-solid fa-caret-down text-xs transition-transform duration-200 group-hover:rotate-180 dark:text-white"></i>
+          </button>
+          <div class="dark:bg-gray-800 absolute right-0 w-48 py-2 mt-1 bg-white rounded-lg shadow-xl border border-gray-100 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50">
+            <a href="/admin/photos" class="block px-4 py-2 text-sm text-gray-700 hover:bg-blue-50 hover:text-blue-600 transition-colors dark:text-white">All</a>
+            <a href="/admin/photos/new" class="block px-4 py-2 text-sm text-gray-700 hover:bg-blue-50 hover:text-blue-600 transition-colors dark:text-white">New</a>
+          </div>
+        </div>
+
+        <!-- Posts -->
+        <div class="relative group">
+          <button class="flex items-center gap-2 text-sm font-medium text-gray-700 hover:text-blue-600 focus:outline-none transition-colors py-2">
+            <span class="dark:text-white">Posts</span>
+            <i class="fa-solid fa-caret-down text-xs transition-transform duration-200 group-hover:rotate-180 dark:text-white"></i>
+          </button>
+          <div class="dark:bg-gray-800 absolute right-0 w-48 py-2 mt-1 bg-white rounded-lg shadow-xl border border-gray-100 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50">
+            <a href="/admin/posts" class="block px-4 py-2 text-sm text-gray-700 hover:bg-blue-50 hover:text-blue-600 transition-colors dark:text-white">All</a>
+            <a href="/admin/posts/new" class="block px-4 py-2 text-sm text-gray-700 hover:bg-blue-50 hover:text-blue-600 transition-colors dark:text-white">New</a>
+          </div>
+        </div>
+
+        <!-- The Boss -->
+        <div class="relative group">
+          <button class="flex items-center gap-2 text-sm font-medium text-gray-700 hover:text-blue-600 focus:outline-none transition-colors py-2">
+            <span class="dark:text-white">The Boss</span>
+            <i class="fa-solid fa-caret-down text-xs transition-transform duration-200 group-hover:rotate-180 dark:text-white"></i>
+          </button>
+          <div class="dark:bg-gray-800 absolute right-0 w-48 py-2 mt-1 bg-white rounded-lg shadow-xl border border-gray-100 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50">
+            <a href="/admin/auths/change-password" class="block px-4 py-2 text-sm text-gray-700 hover:bg-blue-50 hover:text-blue-600 transition-colors dark:text-white">Reset Password</a>
+            <form action="/admin/auths/logout" method="POST" class="block px-4 py-2 text-sm text-gray-700 hover:bg-blue-50 hover:text-blue-600 transition-colors dark:text-white">
+              <button type="submit">Logout</button>
+            </form>
+            <!-- <a href="/admin/users/logout" >Logout</a> -->
+          </div>
+        </div>
+
+      </nav>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="hidden lg:hidden border-t border-gray-100 py-4 space-y-3">
+      
+      <!-- Family Tree Charts -->
+      <details class="group">
+        <summary class="flex justify-between items-center px-2 py-2 text-sm font-medium text-gray-700 cursor-pointer list-none">
+          <span class="dark:text-white">Family Tree Charts</span>
+          <i class="fa-solid fa-chevron-down text-xs transition-transform group-open:rotate-180 dark:text-white"></i>
+        </summary>
+        <div class="pl-4 pt-2 space-y-1">
+          <a href="/admin/charts" class="block px-2 py-1 text-sm text-gray-600 hover:text-blue-600 dark:text-white">Charts</a>
+          <a href="/admin/charts/new" class="block px-2 py-1 text-sm text-gray-600 hover:text-blue-600 dark:text-white">New</a>
+        </div>
+      </details>
+
+      <a href="/admin/messages" class="dark:text-white block px-2 py-2 text-sm font-medium text-gray-700 hover:text-blue-600">Messages</a>
+      <a href="/admin/feedbacks" class=" dark:text-white block px-2 py-2 text-sm font-medium text-gray-700 hover:text-blue-600">Feedbacks</a>
+
+      <!-- Users -->
+      <details class="group">
+        <summary class="flex justify-between items-center px-2 py-2 text-sm font-medium text-gray-700 cursor-pointer list-none">
+          <span class="dark:text-white">Users</span>
+          <i class="fa-solid fa-chevron-down text-xs transition-transform group-open:rotate-180 dark:text-white"></i>
+        </summary>
+        <div class="pl-4 pt-2 space-y-1">
+          <a href="/admin/users" class="block px-2 py-1 text-sm text-gray-600 hover:text-blue-600 dark:text-white">All</a>
+          <a href="/admin/auths/register" class="block px-2 py-1 text-sm text-gray-600 hover:text-blue-600 dark:text-white">New</a>
+        </div>
+      </details>
+
+      <!-- Figures -->
+      <details class="group">
+        <summary class="flex justify-between items-center px-2 py-2 text-sm font-medium text-gray-700 cursor-pointer list-none">
+          <span class="dark:text-white">Figures</span>
+          <i class="fa-solid fa-chevron-down text-xs transition-transform group-open:rotate-180 dark:text-white"></i>
+        </summary>
+        <div class="pl-4 pt-2 space-y-1">
+          <a href="/admin/figures" class="block px-2 py-1 text-sm text-gray-600 hover:text-blue-600 dark:text-white">All</a>
+          <a href="/admin/figures/new" class="block px-2 py-1 text-sm text-gray-600 hover:text-blue-600 dark:text-white">New</a>
+        </div>
+      </details>
+
+      <!-- Photos -->
+      <details class="group">
+        <summary class="flex justify-between items-center px-2 py-2 text-sm font-medium text-gray-700 cursor-pointer list-none">
+          <span class="dark:text-white">Photos</span>
+          <i class="fa-solid fa-chevron-down text-xs transition-transform group-open:rotate-180 dark:text-white"></i>
+        </summary>
+        <div class="pl-4 pt-2 space-y-1">
+          <a href="/admin/photos" class="block px-2 py-1 text-sm text-gray-600 hover:text-blue-600 dark:text-white">All</a>
+          <a href="/admin/photos/new" class="block px-2 py-1 text-sm text-gray-600 hover:text-blue-600 dark:text-white">New</a>
+        </div>
+      </details>
+
+      <!-- Posts -->
+      <details class="group">
+        <summary class="flex justify-between items-center px-2 py-2 text-sm font-medium text-gray-700 cursor-pointer list-none">
+          <span class="dark:text-white">Posts</span>
+          <i class="fa-solid fa-chevron-down text-xs transition-transform group-open:rotate-180 dark:text-white"></i>
+        </summary>
+        <div class="pl-4 pt-2 space-y-1">
+          <a href="/admin/posts" class="block px-2 py-1 text-sm text-gray-600 hover:text-blue-600 dark:text-white">All</a>
+          <a href="/admin/posts/new" class="block px-2 py-1 text-sm text-gray-600 hover:text-blue-600 dark:text-white">New</a>
+        </div>
+      </details>
+
+      <!-- The Boss -->
+      <details class="group">
+        <summary class="flex justify-between items-center px-2 py-2 text-sm font-medium text-gray-700 cursor-pointer list-none">
+          <span class="dark:text-white">The Boss</span>
+          <i class="fa-solid fa-chevron-down text-xs transition-transform group-open:rotate-180 dark:text-white"></i>
+        </summary>
+        <div class="pl-4 pt-2 space-y-1">
+          <a href="/admin/auths/change-password" class="block px-2 py-1 text-sm text-gray-600 hover:text-blue-600 dark:text-white">Reset Password</a>
+          <a href="/admin/auths/logout" class="block px-2 py-1 text-sm text-gray-600 hover:text-blue-600 dark:text-white">Logout</a>
+        </div>
+      </details>
+
+    </div>
+  </div>
+</header>
+
+<!-- JavaScript to Toggle Mobile Menu -->
+<script>
+  const menuBtn = document.getElementById('mobile-menu-btn');
+  const mobileMenu = document.getElementById('mobile-menu');
+  const menuIcon = document.getElementById('menu-icon');
+
+  menuBtn.addEventListener('click', () => {
+    mobileMenu.classList.toggle('hidden');
+    menuIcon.classList.toggle('fa-bars');
+    menuIcon.classList.toggle('fa-xmark');
+  });
+</script>

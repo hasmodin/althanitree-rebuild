@@ -1,0 +1,41 @@
+<div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 mt-4 space-y-3">
+  
+  <!-- Success Message -->
+  <% if (successMsg && successMsg.length > 0) { %>
+    <div class="flex items-center justify-between p-4 text-sm text-emerald-800 bg-emerald-50 border border-emerald-200 rounded-lg shadow-sm transition-all duration-200" role="alert">
+      <div class="flex items-center gap-3">
+        <i class="fa-solid fa-circle-check text-emerald-600 text-lg shrink-0"></i>
+        <div class="font-medium"><%= successMsg[0] %></div>
+      </div>
+      <!-- Close Button -->
+      <button 
+        type="button" 
+        onclick="this.parentElement.remove()" 
+        class="text-emerald-500 hover:text-emerald-800 p-1 rounded-lg hover:bg-emerald-100 transition-colors focus:outline-none shrink-0" 
+        aria-label="Close"
+      >
+        <i class="fa-solid fa-xmark text-base"></i>
+      </button>
+    </div>
+  <% } %>
+
+  <!-- Error Message -->
+  <% if (errMsg && errMsg.length > 0) { %>
+    <div class="flex items-center justify-between p-4 text-sm text-red-800 bg-red-50 border border-red-200 rounded-lg shadow-sm transition-all duration-200" role="alert">
+      <div class="flex items-center gap-3">
+        <i class="fa-solid fa-circle-exclamation text-red-600 text-lg shrink-0"></i>
+        <div class="font-medium"><%= errMsg[0] %></div>
+      </div>
+      <!-- Close Button -->
+      <button 
+        type="button" 
+        onclick="this.parentElement.remove()" 
+        class="text-red-500 hover:text-red-800 p-1 rounded-lg hover:bg-red-100 transition-colors focus:outline-none shrink-0" 
+        aria-label="Close"
+      >
+        <i class="fa-solid fa-xmark text-base"></i>
+      </button>
+    </div>
+  <% } %>
+
+</div>

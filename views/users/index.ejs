@@ -1,0 +1,80 @@
+<%- layout("layouts/admin-boiler") %>
+
+<div class="max-w-7xl mx-auto my-10 px-4 sm:px-6 lg:px-8">
+  
+  <!-- Header Bar -->
+  <div class="flex items-center justify-between mb-6">
+    <h1 class="text-2xl font-bold text-white tracking-wide">Users Management</h1>
+    <a href="/admin/auths/register" class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium rounded-lg shadow-md transition-colors dark:bg-gray-800">
+      + Add New User
+    </a>
+  </div>
+
+  <!-- Table Card Wrapper -->
+  <div class="bg-white rounded-xl shadow-2xl border border-gray-100 overflow-hidden">
+    <div class="overflow-x-auto">
+      <table class="w-full text-left border-collapse dark:bg-gray-800">
+
+<!-- Table Head -->
+
+<thead>
+  <tr class="bg-gray-50 border-b border-gray-200 text-xs uppercase tracking-wider font-semibold text-gray-500 dark:bg-gray-800 dark:text-white">
+    <th scope="col" class="px-6 py-4">Actions</th>
+    <th scope="col" class="px-6 py-4">Status</th>
+    <th scope="col" class="px-6 py-4">Role</th>
+    <th scope="col" class="px-6 py-4">Linked Figure</th>
+    <th scope="col" class="px-6 py-4 text-right">Username</th>
+  </tr>
+</thead>
+
+<!-- Table Body Inside for...of Loop -->
+<tbody class="divide-y divide-gray-100 text-sm text-gray-700">
+  <% for (let user of users) { %>
+    <tr class="hover:bg-gray-50/80 transition-colors">
+      
+      <!-- 1. Actions -->
+      <td class="px-6 py-4 space-x-3 whitespace-nowrap font-medium">
+        <a href="/admin/users/<%= user.id %>/edit" class="text-blue-600 hover:text-blue-900 transition-colors dark:text-white">Edit</a>
+        <form action="/admin/users/<%= user.id %>?_method=DELETE" method="POST" class="inline">
+          <button type="submit" class="text-red-600 hover:text-red-900 transition-colors focus:outline-none" onclick="return confirm('Are you sure?')">Delete</button>
+        </form>
+      </td>
+
+      <!-- 2. Status -->
+      <td class="px-6 py-4 whitespace-nowrap">
+        <% if (user.status === 'active') { %>
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800 capitalize">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span> active
+          </span>
+        <% } else { %>
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-red-100 text-red-800 capitalize">
+            <span class="w-1.5 h-1.5 rounded-full bg-red-600"></span> <%= user.status || 'disabled' %>
+          </span>
+        <% } %>
+      </td>
+
+      <!-- 3. Role -->
+      <td class="px-6 py-4 whitespace-nowrap">
+        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold <%= user.role === 'admin' ? 'bg-purple-100 text-purple-800' : 'bg-gray-100 text-gray-800' %> capitalize">
+          <%= user.type %>
+        </span>
+      </td>
+
+      <!-- 4. Linked Figure -->
+      <td class="px-6 py-4 capitalize text-gray-600 whitespace-nowrap dark:text-white">
+        <%= user.Figure ? user.Figure.name : 'N/A' %>
+      </td>
+
+      <!-- 5. Username -->
+      <td class="px-6 py-4 font-medium text-gray-900 text-right whitespace-nowrap dark:text-white">
+        <%= user.usr %>
+      </td>
+
+    </tr>
+  <% } %>
+</tbody>
+</table>
+</div>
+  </div>
+
+</div>
