@@ -21,7 +21,7 @@ import {deleteFromGoogle} from "../helper/helper.js"
     hooks: {
         beforeDestroy: async(chart) => {
            if(!chart.image) return;
-           const folderPath = process.env.CHART_FOLDER || "chart";
+           const folderPath = process.env.CHART_FOLDER || "chart/";
            const folderIndex = chart.image.indexOf(folderPath);
            if(folderIndex !== -1){
             const filePath = chart.image.slice(folderIndex);

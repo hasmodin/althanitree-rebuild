@@ -1,0 +1,143 @@
+<%- layout("layouts/admin-boiler") %>
+
+<section class="max-w-7xl mx-auto my-10 px-4 sm:px-6 lg:px-8">
+  <!-- Container Card -->
+  <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-2xl border border-gray-100 dark:border-gray-700 overflow-hidden min-h-[80vh] flex flex-col">
+    
+    <!-- Top Header Bar & Status Filter Nav -->
+    <div class="p-6 border-b bg-blue-500 border-gray-100 dark:border-gray-700  dark:bg-blue-500  flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div>
+        <h1 class="text-2xl font-bold  text-white dark:text-white tracking-wide">
+          Messages
+        </h1>
+        <p class="text-xs text-white  dark:text-white mt-0.5">
+          Manage user Messages
+        </p>
+      </div>
+
+      <!-- Filter Tabs Navigation -->
+      <nav class="flex items-center gap-1.5 p-1 bg-gray-200/60 dark:bg-gray-700/60 rounded-xl w-fit">
+<a 
+  href="/admin/messages" 
+  class="px-3.5 py-1.5 text-xs font-semibold rounded-lg transition-all <%= currentStatus === '' ? 'bg-white dark:bg-gray-800 text-gray-900 dark:text-white shadow-sm' : 'text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white' %>"
+>
+  All
+</a>
+        <a
+          href="/admin/messages/status/new" 
+          class="px-3.5 py-1.5 text-xs font-semibold rounded-lg text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white transition-colors <%= currentStatus === "new" ? 'active dark:bg-gray-800' : '' %>"
+        >
+          New
+        </a>
+        <a
+          href="/admin/messages/status/done" 
+          class="px-3.5 py-1.5 text-xs font-semibold rounded-lg text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white transition-colors <%= currentStatus === "done" ? 'active dark:bg-gray-800' : '' %> "
+        >
+          Done
+        </a>
+      </nav>
+    </div>
+
+    <!-- messages List Section -->
+    <div class="p-6 flex-1 space-y-4">
+      <% if (typeof messages !== 'undefined' && messages && messages.length > 0) { %>
+        
+        <% for (let message of messages) { %>
+          <!-- Message Card Item -->
+          <div class="p-5 bg-gray-50 dark:bg-gray-700/50 rounded-xl border border-gray-200/80 dark:border-gray-600 flex items-center justify-between gap-4 hover:shadow-md transition-shadow">
+            
+            <!-- Left Info Block -->
+            <div class="space-y-1.5">
+              <!-- Status Badge -->
+              <div>
+                <% if (messages.status === 'new') { %>
+                  <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-blue-100 text-blue-800 dark:bg-blue-900/50 dark:text-blue-300 capitalize">
+                    <span class="w-1.5 h-1.5 rounded-full bg-blue-600 dark:bg-blue-400"></span>
+                    new
+                  </span>
+                <% } 
+                  
+                     else { %>
+                  <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-purple-100 text-purple-800 dark:bg-purple-900/50 dark:text-purple-300 capitalize">
+                    <span class="w-1.5 h-1.5 rounded-full bg-purple-600 dark:bg-purple-400"></span>
+                    <%= message.status || 'done' %>
+                  </span>
+                <% } %>
+              </div>
+
+              <!-- Name -->
+              <h2 class="text-base font-bold text-gray-900 dark:text-white">
+                <%= message.name %>
+              </h2>
+               <!-- Created At Date -->
+              <p class="text-xs text-gray-500 dark:text-gray-400 flex items-center gap-1.5">
+                <i class="fa-regular fa-clock"></i>
+                <%= message.createdAt ? new Date(message.createdAt).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) : 'Date N/A' %>
+              </p>
+
+                <!-- Figure full name -->
+              <p class="text-gray-900 dark:text-white">
+                Figure Full_Name
+              </p>
+
+               <!-- Message -->
+              <p class="text-gray-900 dark:text-white">
+                <%= message.message.length >100 ? message.message.slice(0, 100) +  '...' : message.message %>
+              </p>
+
+             
+            </div>
+
+            <!-- Right Action Buttons -->
+            <div class="flex items-center gap-1">
+              <!-- Edit Action -->
+              <a 
+                href="/admin/messages/<%= message.id %>/edit" 
+                class="p-2 text-blue-600 dark:text-blue-400 hover:bg-blue-100/60 dark:hover:bg-blue-900/40 rounded-lg transition-colors"
+                title="Edit message"
+              >
+                <i class="fa-solid fa-pen-to-square text-base"></i>
+              </a>
+
+              <!-- Delete Action -->
+              <form action="/admin/messages/<%= message.id %>?_method=DELETE" method="POST" class="inline">
+                <button 
+                  type="submit" 
+                  class="p-2 text-red-600 dark:text-red-400 hover:bg-red-100/60 dark:hover:bg-red-900/40 rounded-lg transition-colors focus:outline-none" 
+                  title="Delete message"
+                  onclick="return confirm('Are you sure you want to delete this message?')"
+                >
+                  <i class="fa-solid fa-trash text-base"></i>
+                </button>
+              </form>
+            </div>
+
+          </div>
+        <% } %>
+
+      <% } else { %>
+        <!-- Empty Placeholder State -->
+        <div class="h-64 flex flex-col items-center justify-center text-center">
+          <i class="fa-regular fa-comments text-4xl text-gray-400 dark:text-gray-500 mb-3"></i>
+          <p class="text-gray-500 dark:text-gray-400 font-medium">No message entries found.</p>
+        </div>
+      <% } %>
+    </div>
+    
+
+    <!-- Load More Button -->
+  <% if (hasMore) { %>
+    
+      <a 
+        href="/admin/messages?page=<%= currentPage + 1 %>" 
+        class="w-full text-center px-5 py-2 text-xs font-semibold text-gray-700 dark:text-gray-200 bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 rounded-b-2xl transition-colors border border-gray-200 dark:border-gray-700 shadow-sm"
+      >
+       <span class="text-center">Load More</span>
+      </a>
+   
+  <% } %>
+  </div>
+  
+</section>
+
+

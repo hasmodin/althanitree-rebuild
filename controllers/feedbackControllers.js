@@ -1,8 +1,21 @@
 import Feedback from "../models/Feedback.js";
 import { verifyTurnstileToken } from "../utils/cloudFlare.js";
 
-export const getFeedbackForm = (req, res) => {
-  res.render("feedbacks/new");
+export const getFeedbackForm = async(req, res) => {
+  try {
+    const feedbacks = await Feedback.findAll({
+     where: {
+      status: 'done'
+     } , 
+      limit: 5
+    });
+    
+    res.render("feedbacks/new", {feedbacks});
+  } catch (error) {
+    req.flash("errMsg", error.message);
+    return res.redirect("/feedbacks")
+  }
+  
 };
 
 export const createFeedback = async (req, res) => {
@@ -87,7 +100,7 @@ export const updateFeedback = async(req, res) => {
             status: req.body.status
         });
         const updatedFeedback = await feedback.save();
-        console.log(updatedFeedback);
+        // console.log(updatedFeedback);
         req.flash("successMsg", "Feedback updated successfully!");
         return res.redirect("/admin/feedbacks")  
 

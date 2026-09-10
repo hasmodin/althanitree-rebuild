@@ -13,6 +13,7 @@ import userRoutes from "./routes/userRouts.js";
 import emailRoute from "./routes/emailRoute.js"
 import chartRoutes from "./routes/chartRoutes.js"
 import feedbackRoutes from "./routes/feedbackRoutes.js";
+import messageRoutes from "./routes/messageRoutes.js"
 
 import User from "./models/User.js";
 const app = express();
@@ -87,6 +88,7 @@ app.get("/admin", isLoggedIn, (req, res) => {
 })
 
 // All Routes
+app.use("/", messageRoutes)
 app.use("/", feedbackRoutes);
 app.use("/admin/charts", chartRoutes);
 app.use("/email", emailRoute);
