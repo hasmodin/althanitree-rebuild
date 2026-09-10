@@ -1,34 +1,29 @@
-import { Storage } from "@google-cloud/storage";
-import { format } from "util";
-const storage = new Storage({projectId:process.env.GCLOUD_PROJECT_ID, keyFilename:process.env.GCLOUD_KEY_FILE});
-const bucket = storage.bucket(process.env.GCLOUD_STORAGE_BUCKET);
+import bucket from "../config/gcpCloudConfig.js";
+import {randomUUID} from "crypto";
 
-export const sendToGoogle = (file, folder, imageOnly=false) => {
+
+export const uploadToGCS = async (fileBuffer, mimetype, originalname) => {
   return new Promise((resolve, reject) => {
-    // Basic type validation, imageOnly is set to true
-    if(imageOnly && !file.mimetype.startsWith("/image")) {
-      return reject(new Error("Upload file is not an image."));
-    }
+   const ext = originalname.split(".").pop();
+    const filename = `${randomUUID()}.${ext}`;
 
-    const uniqueSuffix = Date.now() + "-" + Math.round(Math.random() * 1e9);
-    const blob = bucket.file(
-      `${folder}${uniqueSuffix}-${file.originalname.replace(/\s/g, "")}`
-    );
+  const blob = bucket.file(filename);
+  const blobStream = blob.createWriteStream({
+    resumable:false,
+    contentType: mimetype
+  })
 
-    const blobStream = blob.createReadStream({
-      metadata:{contentType: file.mimetype}
+  blobStream.on('error', (err) => reject(err));
+  blobStream.on('finish', () => {
+    const publicUrl = `http://storage.googleapis.com/${bucket.name}/${filename}`;
+    resolve(publicUrl)
   });
-    blobStream.on("error", (err) => reject(err));
-    blobStream.on("finish", () => {
-      resolve({
-        url: format(`https://storage.googleapis.com/${bucket.name}/${blob.name}`),
-        gsName: blob.name
-      });
-    });
-    blobStream.end(file.buffer)
-  });
+  blobStream.end(fileBuffer);
+
+  })
 }
 
-export const deleteFromGoogle = (filename) => async (req, res) => {
+export const deleteFromGoogle = async(filename) =>{
+  if(!filename) return;
   return bucket.file(filename).delete();
-};
+}

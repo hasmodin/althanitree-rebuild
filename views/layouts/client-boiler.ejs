@@ -1,16 +1,22 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Al thani tree</title>
-    <link rel="stylesheet" href="/css/output.css">
-</head>
-<body class="bg-[#310119]">
+    <link rel="stylesheet" href="/css/output.css" />
+
+    <!-- 1. Include Cloudflare Turnstile Explicit Script -->
+    <script
+      src="https://challenges.cloudflare.com/turnstile/v0/api.js"
+      async
+      defer
+    ></script>
+  </head>
+  <body class="bg-[#310119]">
     <main>
-        
-        <%- body  -%>
-        <%- include("../includes/footer") %>
+      <%- include("../includes/clientNavbar") %> <%- body -%> <%-
+      include("../includes/footer") %>
     </main>
-</body>
+  </body>
 </html>

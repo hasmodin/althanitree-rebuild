@@ -1,17 +1,22 @@
 import express from "express";
 const router = express.Router();
 import {isLoggedIn} from "../middleware/isLoggedIn.js"
+import upload from "../middleware/upload.js";
 
 import {
   getChartIndex,
   getNew,
   getEditForm,
   createChart,
+  deleteChart,
+  updateChart
 } from "../controllers/chartControllers.js";
 
-router.get("/admin/charts", isLoggedIn, getChartIndex);
-router.get("/admin/charts/new", isLoggedIn, getNew);
-router.post("/admin/charts", isLoggedIn, createChart);
-router.get("/admin/charts/:id/edit", isLoggedIn,  getEditForm);
+router.get("/", getChartIndex);
+router.get("/new", getNew);
+router.post("/", upload.single("image"), createChart);
+router.get("/:id/edit",  getEditForm);
+router.put("/:di", updateChart);
+router.delete("/:id", deleteChart)
 
 export default router;

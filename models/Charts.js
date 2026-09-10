@@ -19,8 +19,18 @@ import {deleteFromGoogle} from "../helper/helper.js"
 }, {timestamps: true,
 
     hooks: {
-        beforeDestroy: (chart, options) => {
-            return deleteFromGoogle(Chart.image.slice(chart.image.indexOf(process.env.CHARTS_FOLDER)))
+        beforeDestroy: async(chart) => {
+           if(!chart.image) return;
+           const folderPath = process.env.CHART_FOLDER || "chart";
+           const folderIndex = chart.image.indexOf(folderPath);
+           if(folderIndex !== -1){
+            const filePath = chart.image.slice(folderIndex);
+            try {
+                await deleteFromGoogle(filePath)
+            } catch (error) {
+                console.log("Failed to delete image from GCP during beforeDestroy hook.")
+            }
+           }
         }
     }
 }

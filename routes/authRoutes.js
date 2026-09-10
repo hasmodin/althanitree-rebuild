@@ -6,7 +6,7 @@ import {
   registerUser,
   login,
   logout,
-  getForgotPassForm,
+  getResetPasswordForm,
   getForgotPasswordForm,
   forgotPassword,
   getChangePasswordForm,
@@ -21,7 +21,7 @@ router.post("/register", isLoggedIn, registerUser);
 router.post("/login", login);
 router.post("/logout", logout);
 
-router.get("/reset-forgot-password", isLoggedIn, getForgotPassForm);
+router.get("/reset-forgot-password", getResetPasswordForm);
 router.get("/change-password", isLoggedIn, getChangePasswordForm);
 router.post("/change-password", isLoggedIn, changePassword);
 router.get("/forgot-password/:token",  getForgotPasswordForm);
