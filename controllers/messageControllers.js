@@ -1,4 +1,5 @@
 import Message from "../models/Message.js";
+import Figure from "../models/Figure.js";
 
 // for admin
 export const getAllMessage = async (req, res) => {
@@ -11,6 +12,7 @@ export const getAllMessage = async (req, res) => {
       limit,
       offset,
       order: [["createdAt", "DESC"]],
+      include: [{ model: Figure, attributes: ["full_name"] }],
     });
     // console.log(count);
     const totalPages = Math.ceil(count / limit);
@@ -46,19 +48,23 @@ export const getEditForm = async (req, res) => {
 export const updateMessage = async (req, res) => {
   try {
     const message = await Message.findByPk(req.params.id);
+    // console.log(message.message);
     if (!message) {
       req.flash("errMsg", "Message not found.");
       return res.redirect("/admin/messages");
     }
+    if (!req.body) {
+      return res.redirect(`/admin/messages/${req.params.id}/edit`);
+    }
     message.set({
-      name: req.body.name,
-      email: req.body.email,
-      subject: req.body.subject,
-      message: req.body.message,
+      name: req.body?.name,
+      email: req.body?.email,
+      subject: req.body?.subject,
+      message: req.body?.message,
     });
     await message.save();
     req.flash("successMsg", "Message updated successfully!");
-    return res.redirect("/admin/message");
+    return res.redirect("/admin/messages");
   } catch (error) {
     req.flash("errMsg", error.message);
     res.redirect(`/admin/messages/${req.params.id}/edit`);
@@ -74,8 +80,13 @@ export const getMessagesByStatus = async (req, res) => {
     const messages = await Message.findAll({
       where: { status: statusName },
       order: [["createdAt", "DESC"]],
+      include: [{ model: Figure, attributes: ["full_name"] }],
     });
-    res.render("messages/index", { messages, currentStatus: statusName });
+    res.render("messages/index", {
+      messages,
+      currentStatus: statusName,
+      hasMore: "",
+    });
   } catch (error) {
     req.flash("errMsg", error.message);
     res.redirect("/admin/messages");

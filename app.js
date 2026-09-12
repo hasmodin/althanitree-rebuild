@@ -1,24 +1,25 @@
 import "dotenv/config";
-import express, { application } from "express";
+import express from "express";
 import path from "path";
 import engine from "ejs-mate";
 import flash from "connect-flash";
 import session from "express-session";
 import methodOverride from "method-override";
-import {connectionDB} from "./database/index.js"
+import { connectionDB } from "./database/index.js";
 import { fileURLToPath } from "url";
 import { isLoggedIn } from "./middleware/isLoggedIn.js";
 import authRoutes from "./routes/authRoutes.js";
 import userRoutes from "./routes/userRouts.js";
-import emailRoute from "./routes/emailRoute.js"
-import chartRoutes from "./routes/chartRoutes.js"
+import emailRoute from "./routes/emailRoute.js";
+import chartRoutes from "./routes/chartRoutes.js";
 import feedbackRoutes from "./routes/feedbackRoutes.js";
-import messageRoutes from "./routes/messageRoutes.js"
+import messageRoutes from "./routes/messageRoutes.js";
+import figureRoutes from "./routes/figureRoutes.js";
+import i18next from "./config/i18n.js";
+import middleware from "i18next-http-middleware";
 
-import User from "./models/User.js";
 const app = express();
-const PORT = process.env.PORT
-
+const PORT = process.env.PORT;
 
 // Re-create dirname for ES module
 
@@ -36,65 +37,76 @@ app.set("views", path.join(__dirname, "views"));
 // to serve public files
 app.use(express.static(path.join(__dirname, "public")));
 
-
 // connection to database
 connectionDB();
 
-
 // body parser
 app.use(express.json()); // to parse json data
-app.use(express.urlencoded({extended: true})) // to parse URL encoded HTML form data
+app.use(express.urlencoded({ extended: true })); // to parse URL encoded HTML form data
 
-//  initializing session 
+//  initializing session
 const sessionOptions = {
-    secret: process.env.SESSION_SECRET,
-    resave: false,
-    saveUninitialized: false,
-    cookie:{
-        httpOnly: true, // Prevent XSS attack
-        secure: process.env.NODE_ENV === "production", // Requires HTTPS in production
-        maxAge: 1000 * 60 * 60 * 24 * 7 ,// 7 days
-        sameSite: "lax", // Prevent CSRF attacks
-    }
-}
+  secret: process.env.SESSION_SECRET || "sdklfjlsdkjfldsjfl",
+  resave: false,
+  saveUninitialized: false,
+  cookie: {
+    httpOnly: true, // Prevent XSS attack
+    secure: process.env.NODE_ENV === "production", // Requires HTTPS in production
+    maxAge: 1000 * 60 * 60 * 24 * 7, // 7 days
+    sameSite: "lax", // Prevent CSRF attacks
+  },
+};
 app.use(session(sessionOptions));
 
 // middleware
 app.use(flash());
-app.use(methodOverride('_method'));
+app.use(methodOverride("_method"));
+app.use(middleware.handle(i18next));
 
 // sending locals variable to ejs files
 app.use((req, res, next) => {
-    res.locals.successMsg = req.flash("successMsg");
-    res.locals.errMsg = req.flash("errMsg");
-    res.locals.cloudFlare_site_key = process.env.CLOUDFLARE_SITE_KEY;
-    next();
-})
+  res.locals.successMsg = req.flash("successMsg");
+  res.locals.errMsg = req.flash("errMsg");
+  res.locals.cloudFlare_site_key = process.env.CLOUDFLARE_SITE_KEY;
+  res.locals.ADMIN_EMAIL = process.env.ADMIN_EMAIL;
+  next();
+});
 
 // Index route
-app.get("/", (req ,res) => {
-    res.render("index");
+app.get("/", (req, res) => {
+  res.render("index");
 });
 
 // testing session routes
 app.get("/test-session", (req, res) => {
   req.session.test = "Session working!";
-  res.send("Session set! Now check your browser Application tab for connect.sid.");
+  res.send(
+    "Session set! Now check your browser Application tab for connect.sid.",
+  );
+});
+
+// testing language converter
+app.get("/test-lang", (req, res) => {
+  res.json({
+    detectedLang: req.language,
+    sheikh: req.t("sheikh"),
+    bin: req.t("bin"),
+  });
 });
 
 // Admin routes
 app.get("/admin", isLoggedIn, (req, res) => {
-    res.render("admin/index");
-})
+  res.render("admin/index");
+});
 
 // All Routes
-app.use("/", messageRoutes)
+app.use("", figureRoutes);
+app.use("/", messageRoutes);
 app.use("/", feedbackRoutes);
 app.use("/admin/charts", chartRoutes);
 app.use("/email", emailRoute);
 app.use("/admin/users", userRoutes);
 app.use("/admin/auths", authRoutes);
-
 
 // Page not found route
 app.use((req, res, next) => {
@@ -105,12 +117,12 @@ app.use((req, res, next) => {
   `);
 });
 
-// Global error handler 
+// Global error handler
 // app.use((err, req, res, next) => {
 //   console.error(err.stack);
 //   res.status(500).send('Something broke!');
 // });
 
 app.listen(PORT, () => {
-    console.log(`Al-thanitree rebuild is running on ${PORT}`);
-})
+  console.log(`Al-thanitree rebuild is running on ${PORT}`);
+});

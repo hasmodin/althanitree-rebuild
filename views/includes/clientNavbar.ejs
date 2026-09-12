@@ -1,19 +1,61 @@
-
 <header>
-    <div class="flex justify-between">
+  <!-- Decorative Left Border (Scaled down on mobile to avoid overlapping content) -->
+  <div
+    class="absolute left-0 top-0 z-10 pointer-events-none w-16 sm:w-24 md:w-auto"
+  >
+    <img
+      src="/images/border_left.png"
+      alt="left-border"
+      class="w-full h-auto object-contain"
+    />
+  </div>
 
-        <div>
-            <img src="/images/border_left.png" alt="left-border">
-        </div>
-       <div class="container mx-auto flex  justify-center mt-10">
-            <img src="/images/header_emir_bg.png" alt="amir_header" class="max-h-full object-contain">
-        </div>
+  <!-- Decorative Right Border -->
+  <div
+    class="absolute right-0 top-0 z-10 pointer-events-none w-16 sm:w-24 md:w-auto"
+  >
+    <img
+      src="/images/border_right.png"
+      alt="border-right"
+      class="w-full h-auto object-contain"
+    />
+  </div>
 
-        
-        <div>
-            <img src="/images/border_right.png" alt="border-right">
-        </div>
+  <!-- Top Controls Bar (Mini Nav) -->
+  <div class="relative z-30 w-full mt-2 pr-4 sm:pr-8 md:pr-10">
+    <%- include("mini-navbar") %>
+  </div>
 
-    </div>
+  <style>
+  @keyframes centerBlink {
+    0%, 100% { opacity: 1; filter: brightness(1); }
+    50% { opacity: 0.1; filter: brightness(0.9); }
+  }
+  .animate-center-blink {
+    animation: centerBlink 4s infinite ease-in-out;
+  }
+</style>
 
+<!-- Central Header Container -->
+<div class="relative z-20 flex justify-center items-center pb-6 px-4 sm:px-8">
+  <div class="relative w-full max-w-5xl flex items-center justify-center">
+    
+    <!-- Base Background Image -->
+    <img
+      src="/images/header_bg.png"
+      alt="amir_header"
+      class="w-full h-auto object-contain block mx-auto"
+    />
+
+    <!-- Custom Animated Center Portrait -->
+    <img
+      src="/images/header_emir_bg.png"
+      alt="amir_header_blinking"
+      class="absolute inset-0 m-auto h-full w-full object-contain pointer-events-none animate-center-blink"
+      style="clip-path: ellipse(20% 50% at 50% 50%);"
+    />
+
+  </div>
+</div>
+  </div>
 </header>

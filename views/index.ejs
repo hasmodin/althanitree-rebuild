@@ -1,10 +1,85 @@
 <%- layout("layouts/client-boiler") %>
-<section class="min-h-screen flex flex-col">
-    <!-- Navbar at top -->
- 
 
-    <!-- Image container -->
+<!-- Header Banner Section -->
+<section
+  class="flex h-full items-center justify-center px-4 py-3 shadow-xs mb-4"
+>
+  <div class="relative mx-auto w-34 h-34 flex items-center justify-center">
+    <img src="<%= figure.profile_photo %>" alt="" class="h-32 w-32 object-contain" />
+    <div class="absolute inset-0 bg-[url(/images/frame_normal.png)] bg-contain bg-center bg-no-repeat ">
 
-    
-   
+    </div>
+  </div>
+</section>
+
+<!-- Main Content Section -->
+<section class="min-h-screen bg-secondary px-4 py-8 sm:px-6 lg:px-8">
+  <!-- Main Wrapped Container (Added overflow-hidden to stop any border overlapping) -->
+  <div
+    class="mx-auto max-w-8xl rounded-2xl bg-white p-6 shadow-2xl transition-colors dark:bg-gray-800 sm:p-8 overflow-hidden"
+  >
+    <!-- Main Grid Layout (items-stretch ensures equal height columns on desktop) -->
+    <div class="grid grid-cols-1 gap-8 lg:grid-cols-12 items-stretch">
+      <!-- LEFT SIDE: Profile Card & Message Box -->
+      <div class="flex flex-col gap-6 lg:col-span-5 xl:col-span-5">
+        <!-- Figure Profile Picture & Info Card -->
+        <div
+          class="rounded-xl border border-gray-200 bg-gray-50 p-6 text-center dark:border-gray-700 dark:bg-gray-900/50"
+        >
+         <div class="relative mx-auto w-34 h-34 flex items-center justify-center">
+    <img src="<%= figure.profile_photo %>" alt="" class="h-32 w-32 object-contain" />
+    <div class="absolute inset-0 bg-[url(/images/frame_normal.png)] bg-contain bg-center bg-no-repeat ">
+
+    </div>
+  </div>
+          <h2 class="text-xl font-bold text-gray-900 dark:text-white">
+            <p><%= figure.full_name %></p>
+          </h2>
+          <p class="mt-1 text-sm text-gray-600 dark:text-gray-300">
+            Birth Date - <p><%= figure.significantDate %></p>
+            Death Date - <p class="dark:text-white"><%= figure.dodDisplayDate %></p>
+          </p>
+        </div>
+
+        <!-- Message Box Include (flex-1 lets messageBox fill remaining vertical space cleanly) -->
+        <div
+          class="flex-1 overflow-hidden rounded-xl border border-gray-200 dark:border-gray-700"
+        >
+          <%- include("./includes/messageBox") %>
+        </div>
+      </div>
+
+      <!-- RIGHT SIDE WRAPPER: Navigation Tabs + Main Content Container -->
+      <div class="flex flex-col gap-6 lg:col-span-7 xl:col-span-7">
+        <!-- Navigation Tabs -->
+        <div class="flex items-center justify-center gap-3 sm:gap-4 flex-wrap">
+          <a
+            href="/45/photos"
+            class="rounded-lg border border-[#4D0526] bg-white px-5 py-2 font-medium text-[#4D0526] shadow-xs transition-all hover:bg-primary hover:text-white dark:bg-gray-700 dark:text-white dark:hover-bg-[#310119]"
+          >
+            Photo
+          </a>
+          <a
+            href="/:id/posts"
+            class="rounded-lg border border-[#4D0526] bg-white px-5 py-2 font-medium text-[#4D0526] shadow-xs transition-all hover:bg-primary hover:text-white dark:bg-gray-700 dark:text-white dark:hover-bg-[#310119]"
+          >
+            Article
+          </a>
+          <a
+            href="/"
+            class="rounded-lg border border-[#4D0526] bg-white px-5 py-2 font-medium text-[#4D0526] shadow-xs transition-all hover:bg-primary hover:text-white dark:bg-gray-700 dark:text-white dark:hover-bg-[#310119]"
+          >
+            Biography
+          </a>
+        </div>
+
+        <!-- Content Display Area (flex-1 expands to fill equal grid height) -->
+        <div
+          class="flex-1 rounded-xl border border-gray-200 bg-gray-50 p-6 dark:border-gray-700 dark:bg-gray-900/50"
+        >
+          <!-- Biography, photos and article display here -->
+        </div>
+      </div>
+    </div>
+  </div>
 </section>

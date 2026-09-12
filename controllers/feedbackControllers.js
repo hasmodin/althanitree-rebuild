@@ -1,21 +1,21 @@
 import Feedback from "../models/Feedback.js";
 import { verifyTurnstileToken } from "../utils/cloudFlare.js";
 
-export const getFeedbackForm = async(req, res) => {
+// for client
+export const getFeedbackForm = async (req, res) => {
   try {
     const feedbacks = await Feedback.findAll({
-     where: {
-      status: 'done'
-     } , 
-      limit: 5
+      where: {
+        status: "done",
+      },
+      limit: 5,
     });
-    
-    res.render("feedbacks/new", {feedbacks});
+
+    res.render("feedbacks/new", { feedbacks });
   } catch (error) {
     req.flash("errMsg", error.message);
-    return res.redirect("/feedbacks")
+    return res.redirect("/feedbacks");
   }
-  
 };
 
 export const createFeedback = async (req, res) => {
@@ -84,45 +84,42 @@ export const getFeedbackByStatus = async (req, res) => {
   }
 };
 
-
-export const updateFeedback = async(req, res) => {
-    try {
-        const feedback = await Feedback.findByPk(req.params.id);
-        if(!feedback) {
-            req.flash("errMsg", "Feedback not found.");
-            return res.redirect("/admin/feedbacks")
-        }
-
-        feedback.set({
-            name: req.body.name,
-            email: req.body.email,
-            message: req.body.message,
-            status: req.body.status
-        });
-        const updatedFeedback = await feedback.save();
-        // console.log(updatedFeedback);
-        req.flash("successMsg", "Feedback updated successfully!");
-        return res.redirect("/admin/feedbacks")  
-
-    } catch (error) {
-        req.flash("errMsg", error.message);
-        return res.redirect(`/admin/feedbacks/${req.params.id}/edit`)
+export const updateFeedback = async (req, res) => {
+  try {
+    const feedback = await Feedback.findByPk(req.params.id);
+    if (!feedback) {
+      req.flash("errMsg", "Feedback not found.");
+      return res.redirect("/admin/feedbacks");
     }
-}
 
+    feedback.set({
+      name: req.body.name,
+      email: req.body.email,
+      message: req.body.message,
+      status: req.body.status,
+    });
+    const updatedFeedback = await feedback.save();
+    // console.log(updatedFeedback);
+    req.flash("successMsg", "Feedback updated successfully!");
+    return res.redirect("/admin/feedbacks");
+  } catch (error) {
+    req.flash("errMsg", error.message);
+    return res.redirect(`/admin/feedbacks/${req.params.id}/edit`);
+  }
+};
 
-export const deleteFeedback = async(req, res) => {
-try {
-        const feedback = await Feedback.findByPk(req.params.id);
-    if(!feedback){
-        req.flash("errMsg", "Feedback not found.")
-        return res.status(404).redirect("/admin/feedbacks")
+export const deleteFeedback = async (req, res) => {
+  try {
+    const feedback = await Feedback.findByPk(req.params.id);
+    if (!feedback) {
+      req.flash("errMsg", "Feedback not found.");
+      return res.status(404).redirect("/admin/feedbacks");
     }
     await feedback.destroy();
     req.flash("successMsg", "Feedback deleted Successfully!.");
-    return res.status(200).redirect("/admin/feedbacks")
-} catch (error) {
+    return res.status(200).redirect("/admin/feedbacks");
+  } catch (error) {
     req.flash("errMsg", error.message);
-    res.status(400).redirect("/admin/feedbacks")   
-}
-}
+    res.status(400).redirect("/admin/feedbacks");
+  }
+};

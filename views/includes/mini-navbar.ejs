@@ -1,5 +1,131 @@
-<nav class="flex justify-center gap-4 mt-6">
-    <a href="home" class="text-white">Home</a>
-    <a href="/conatact" class="text-white">Contact</a>
-    <a href="/email" class="text-white">Email</a>
-</nav>
+<section id="mini-nav" class="relative z-50 w-full p-4">
+  <div class="flex items-center justify-end gap-2 text-xl mt-2">
+    <!-- 1. Home Link -->
+    <a href="/" class="transition-colors">
+      <i
+        class="fa-regular fa-house text-[#bd961f] opacity-75 hover:opacity-100"
+      ></i>
+    </a>
+
+    <!-- 2. Info Link + Legend Tooltip Hover -->
+    <div class="group relative flex items-center">
+      <span class="cursor-pointer transition-colors">
+        <i
+          class="fa-solid fa-info text-[#bd961f] opacity-75 hover:opacity-100"
+        ></i>
+      </span>
+
+      <!-- Legend Popover Menu (Visible on Hover) -->
+      <div
+        class="absolute right-0 top-full mt-2 hidden min-w-max group-hover:flex items-center gap-6 rounded-xl border-2 border-[#FFB700] bg-white p-3 text-base text-black shadow-2xl"
+      >
+        <!-- Crown Prince -->
+        <div class="flex items-center gap-2">
+          <span class="h-4 w-12 border border-black bg-[#FFB700]"></span>
+          <span class="whitespace-nowrap font-medium">Crown Prince</span>
+        </div>
+
+        <!-- Governor -->
+        <div class="flex items-center gap-2">
+          <span class="h-4 w-12 border border-black bg-[#4D0526]"></span>
+          <span class="whitespace-nowrap font-medium">governor</span>
+        </div>
+
+        <!-- Deceased -->
+        <div class="flex items-center gap-2">
+          <span class="h-4 w-12 border border-black bg-[#3F3A3A]"></span>
+          <span class="whitespace-nowrap font-medium">deceased</span>
+        </div>
+
+        <!-- Alive -->
+        <div class="flex items-center gap-2">
+          <span class="h-4 w-12 border border-black bg-[#527375]"></span>
+          <span class="whitespace-nowrap font-medium">alive</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. Feedback Link -->
+    <a href="/feedbacks" class="transition-colors">
+      <i
+        class="fa-regular fa-message text-[#bd961f] opacity-75 hover:opacity-100"
+      ></i>
+    </a>
+
+    <!-- 4. Mail Link -->
+    <a href="mailto:<%= ADMIN_EMAIL %>">
+      <i
+        class="fa-regular fa-envelope text-[#bd961f] opacity-75 hover:opacity-100"
+      ></i>
+    </a>
+
+    <!-- 5. Chart / Tree Dropdown Menu -->
+    <div class="group relative flex items-center">
+      <a href="#" class="transition-colors">
+        <img
+          src="/images/chart_icon.png"
+          alt="Chart icon"
+          class="h-6 w-6 object-contain text-[#bd961f] opacity-75 hover:opacity-100"
+        />
+      </a>
+
+      <!-- Dropdown List -->
+      <div
+        class="absolute right-0 top-full pt-2 hidden w-[70] flex-col rounded-lg border border-[#FFB700] bg-[#4D0526] py-2 text-white shadow-xl group-hover:flex"
+      >
+        <a
+          href="#"
+          class="px-4 py-1.5 text-sm hover:bg-[#3b041d] hover:text-[#FFB700]"
+          >Tree1</a
+        >
+        <a
+          href="#"
+          class="px-4 py-1.5 text-sm hover:bg-[#3b041d] hover:text-[#FFB700]"
+          >Tree2</a
+        >
+        <a
+          href="#"
+          class="px-4 py-1.5 text-sm hover:bg-[#3b041d] hover:text-[#FFB700]"
+          >Tree3</a
+        >
+        <a
+          href="#"
+          class="px-4 py-1.5 text-sm hover:bg-[#3b041d] hover:text-[#FFB700]"
+          >Tree4</a
+        >
+        <a
+          href="#"
+          class="px-4 py-1.5 text-sm hover:bg-[#3b041d] hover:text-[#FFB700]"
+          >Tree5</a
+        >
+        <a
+          href="#"
+          class="px-4 py-1.5 text-sm hover:bg-[#3b041d] hover:text-[#FFB700]"
+          >Tree6</a
+        >
+        <a
+          href="#"
+          class="px-4 py-1.5 text-sm hover:bg-[#3b041d] hover:text-[#FFB700]"
+          >Tree7</a
+        >
+        <a
+          href="#"
+          class="px-4 py-1.5 text-sm hover:bg-[#3b041d] hover:text-[#FFB700]"
+          >Tree8</a
+        >
+        <a
+          href="#"
+          class="px-4 py-1.5 text-sm hover:bg-[#3b041d] hover:text-[#FFB700]"
+          >Tree9</a
+        >
+      </div>
+    </div>
+
+    <!-- 6. Admin User Link -->
+    <a href="/admin" class="transition-colors">
+      <i
+        class="fa-regular fa-circle-user text-[#bd961f] opacity-75 hover:opacity-100"
+      ></i>
+    </a>
+  </div>
+</section>

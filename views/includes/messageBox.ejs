@@ -1,0 +1,104 @@
+<div
+  class="mx-auto w-full max-w-2xl rounded-2xl bg-white p-6 shadow-xl transition-colors dark:bg-gray-900/50 sm:p-8"
+>
+  <!-- Title -->
+  <h2
+    class="mb-6 text-center text-md sm:text-lg font-semibold text-gray-900 dir-auto dark:text-white"
+  >
+    We would be delighted if you could share any additional information you have
+    about this person.
+  </h2>
+
+  <form
+    action="/message"
+    method="POST"
+    enctype="multipart/form-data"
+    class="space-y-4"
+  >
+    <!-- 2x2 Grid for Inputs -->
+    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+      <!--  Name -->
+      <div>
+        <input
+          type="text"
+          name="name"
+          placeholder="Name"
+          class="w-full rounded-lg border border-gray-300 bg-white px-4 py-2.5 text-gray-800 placeholder-gray-500 shadow-xs outline-none transition-all focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 dark:border-gray-600 dark:bg-gray-700 dark:text-white dark:placeholder-gray-400"
+        />
+      </div>
+      <!-- E-mail -->
+      <div>
+        <input
+          type="email"
+          name="email"
+          placeholder="Email"
+          class="w-full rounded-lg border border-gray-300 bg-white px-4 py-2.5 text-gray-800 placeholder-gray-500 shadow-xs outline-none transition-all focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 dark:border-gray-600 dark:bg-gray-700 dark:text-white dark:placeholder-gray-400"
+        />
+      </div>
+      <!-- Mobile Number -->
+      <div>
+        <input
+          type="tel"
+          name="mobile"
+          placeholder="Mobile number"
+          class="w-full rounded-lg border border-gray-300 bg-white px-4 py-2.5 text-gray-800 placeholder-gray-500 shadow-xs outline-none transition-all focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 dark:border-gray-600 dark:bg-gray-700 dark:text-white dark:placeholder-gray-400"
+        />
+      </div>
+
+      <!-- Topic -->
+      <div>
+        <input
+          type="text"
+          name="topic"
+          placeholder="Topic"
+          class="w-full rounded-lg border border-gray-300 bg-white px-4 py-2.5 text-gray-800 placeholder-gray-500 shadow-xs outline-none transition-all focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 dark:border-gray-600 dark:bg-gray-700 dark:text-white dark:placeholder-gray-400"
+        />
+      </div>
+    </div>
+
+    <!-- Personal Photo / File Upload -->
+    <div class="space-y-1">
+      <label
+        for="photo"
+        class="block text-sm font-medium text-gray-900 dark:text-white"
+      >
+        Personal photo
+      </label>
+      <input
+        type="file"
+        id="photo"
+        name="photo"
+        class="block w-full text-sm text-gray-500 transition-colors border border-gray-600 bg-gray-700 rounded-lg px-4 py-2 file:mr-4 file:cursor-pointer file:rounded-md file:border-gray-100 file:bg-gray-100 file:px-4 file:py-1.5 file:text-sm file:font-medium file:text-gray-700 hover:file:bg-gray-200 dark:text-gray-400 dark:file:bg-gray-600 dark:file:text-gray-200 dark:hover:file:bg-gray-500"
+      />
+    </div>
+
+    <!-- Comment -->
+    <div>
+      <textarea
+        name="comment"
+        rows="4"
+        placeholder="Write your comment here..."
+        class="w-full resize-y rounded-lg border border-gray-300 bg-white px-4 py-2.5 text-gray-800 placeholder-gray-500 shadow-xs outline-none transition-all focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 dark:border-gray-600 dark:bg-gray-700 dark:text-white dark:placeholder-gray-400"
+      ></textarea>
+    </div>
+
+    <!-- Action Buttons (Cancel / Send) -->
+    <div class="flex items-center gap-3 pt-3">
+      <!-- Cancel Button -->
+      <button
+        type="reset"
+        class="inline-flex items-center justify-center rounded-lg bg-slate-600 px-6 py-2.5 text-sm font-medium text-white transition-colors hover:bg-slate-700 focus:ring-2 focus:ring-slate-500 focus:ring-offset-2 focus:outline-none dark:bg-slate-500 dark:hover:bg-slate-600"
+      >
+        Cancel
+      </button>
+
+      <!-- Send Button -->
+      <button
+        type="submit"
+        class="cursor-pointer border border-transparent rounded-lg bg-[#310119] px-6 py-2.5 text-sm font-medium text-white transition-colors hover:border-white focus:ring-2 focus:ring-[#4D0526] focus:ring-offset-2 focus:outline-none"
+      >
+        Send
+      </button>
+    </div>
+  </form>
+</div>
