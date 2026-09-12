@@ -189,14 +189,14 @@ const Figure = sequelize.define(
             significantDate = this.rulerFrom.getFullYear();
           }
           if (this.rulerTo) {
-            significantDate = `- ${this.rulerTo.getFullYear()}`;
+            significantDate = ` - ${this.rulerTo.getFullYear()}`;
           }
         } else if (this.heirApparent) {
           if (this.heirFrom) {
             significantDate = this.heirFrom.getFullYear();
           }
           if (this.heirTo) {
-            significantDate = `- ${this.heirTo.getFullYear()}`;
+            significantDate = ` - ${this.heirTo.getFullYear()}`;
           }
         }
         return significantDate;
