@@ -73,9 +73,9 @@ app.use((req, res, next) => {
 });
 
 // Index route
-app.get("/", (req, res) => {
-  res.render("index");
-});
+// app.get("/", (req, res) => {
+//   res.render("index");
+// });
 
 // testing session routes
 app.get("/test-session", (req, res) => {

@@ -186,10 +186,10 @@ const Figure = sequelize.define(
         let significantDate = null;
         if (this.ruler) {
           if (this.rulerFrom) {
-            significantDate = this.rulerFrom.getFullYear();
+            significantDate = `${this.rulerFrom.getFullYear()}`;
           }
           if (this.rulerTo) {
-            significantDate = ` - ${this.rulerTo.getFullYear()}`;
+            significantDate += ` - ${this.rulerTo.getFullYear()}`;
           }
         } else if (this.heirApparent) {
           if (this.heirFrom) {
@@ -201,6 +201,19 @@ const Figure = sequelize.define(
         }
         return significantDate;
       },
+    },
+    dobDisplayDate: {
+      type: DataTypes.VIRTUAL,
+      get() {
+        let ref = '';
+        if(this.dobHijiri) {
+          ref = `${this.dobHijiri.getFullYear().toString()}`
+        }
+        if(this.dobEnglish){
+          ref += ` - ${this.dobEnglish.getFullYear().toString()}`;
+        }
+        return ref;
+      }
     },
     dodDisplayDate: {
       type: DataTypes.VIRTUAL,
