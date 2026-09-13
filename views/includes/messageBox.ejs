@@ -1,5 +1,5 @@
 <div
-  class="mx-auto w-full max-w-2xl rounded-2xl bg-white p-6 shadow-xl transition-colors dark:bg-gray-900/50 sm:p-8"
+  class="max-w-3xl mx-auto rounded-2xl bg-white p-6 shadow-xl transition-colors dark:bg-gray-900/50 sm:p-8"
 >
   <!-- Title -->
   <h2
@@ -23,7 +23,7 @@
           type="text"
           name="name"
           placeholder="Name"
-          class="w-full rounded-lg border border-gray-300 bg-white px-4 py-2.5 text-gray-800 placeholder-gray-500 shadow-xs outline-none transition-all focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 dark:border-gray-600 dark:bg-gray-700 dark:text-white dark:placeholder-gray-400"
+           class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-colors text-sm text-gray-800 placeholder-gray-400 dark:text-white"
         />
       </div>
       <!-- E-mail -->
@@ -32,7 +32,7 @@
           type="email"
           name="email"
           placeholder="Email"
-          class="w-full rounded-lg border border-gray-300 bg-white px-4 py-2.5 text-gray-800 placeholder-gray-500 shadow-xs outline-none transition-all focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 dark:border-gray-600 dark:bg-gray-700 dark:text-white dark:placeholder-gray-400"
+           class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-colors text-sm text-gray-800 placeholder-gray-400 dark:text-white"
         />
       </div>
       <!-- Mobile Number -->
@@ -41,7 +41,7 @@
           type="tel"
           name="mobile"
           placeholder="Mobile number"
-          class="w-full rounded-lg border border-gray-300 bg-white px-4 py-2.5 text-gray-800 placeholder-gray-500 shadow-xs outline-none transition-all focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 dark:border-gray-600 dark:bg-gray-700 dark:text-white dark:placeholder-gray-400"
+           class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-colors text-sm text-gray-800 placeholder-gray-400 dark:text-white"
         />
       </div>
 
@@ -51,7 +51,7 @@
           type="text"
           name="topic"
           placeholder="Topic"
-          class="w-full rounded-lg border border-gray-300 bg-white px-4 py-2.5 text-gray-800 placeholder-gray-500 shadow-xs outline-none transition-all focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 dark:border-gray-600 dark:bg-gray-700 dark:text-white dark:placeholder-gray-400"
+           class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-colors text-sm text-gray-800 placeholder-gray-400 dark:text-white"
         />
       </div>
     </div>
@@ -68,7 +68,7 @@
         type="file"
         id="photo"
         name="photo"
-        class="block w-full text-sm text-gray-500 transition-colors border border-gray-600 bg-gray-700 rounded-lg px-4 py-2 file:mr-4 file:cursor-pointer file:rounded-md file:border-gray-100 file:bg-gray-100 file:px-4 file:py-1.5 file:text-sm file:font-medium file:text-gray-700 hover:file:bg-gray-200 dark:text-gray-400 dark:file:bg-gray-600 dark:file:text-gray-200 dark:hover:file:bg-gray-500"
+         class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-colors text-sm text-gray-800 placeholder-gray-400 dark:text-white"
       />
     </div>
 
@@ -78,16 +78,27 @@
         name="comment"
         rows="4"
         placeholder="Write your comment here..."
-        class="w-full resize-y rounded-lg border border-gray-300 bg-white px-4 py-2.5 text-gray-800 placeholder-gray-500 shadow-xs outline-none transition-all focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 dark:border-gray-600 dark:bg-gray-700 dark:text-white dark:placeholder-gray-400"
+         class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-colors text-sm text-gray-800 placeholder-gray-400 dark:text-white"
       ></textarea>
     </div>
+
+          <!-- Cloudflare Turnstile Widget (Prevent horizontal overflow on mobile) -->
+      <div class="flex justify-start my-4 overflow-x-auto max-w-full">
+        <% if (cloudFlare_site_key) { %>
+            <div class="cf-turnstile" data-sitekey="<%= cloudFlare_site_key %>"></div>
+        <% } else { %>
+            <p class="text-xs text-red-500 font-mono text-center">
+            Error: cloudFlare_site_key is undefined in res.locals!
+            </p>
+        <% } %>
+      </div>
 
     <!-- Action Buttons (Cancel / Send) -->
     <div class="flex items-center gap-3 pt-3">
       <!-- Cancel Button -->
       <button
         type="reset"
-        class="inline-flex items-center justify-center rounded-lg bg-slate-600 px-6 py-2.5 text-sm font-medium text-white transition-colors hover:bg-slate-700 focus:ring-2 focus:ring-slate-500 focus:ring-offset-2 focus:outline-none dark:bg-slate-500 dark:hover:bg-slate-600"
+        class=" cursor-pointer inline-flex items-center justify-center rounded-lg bg-slate-600 px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-slate-700 focus:ring-2 focus:ring-slate-500 focus:ring-offset-2 focus:outline-none dark:bg-slate-500 dark:hover:bg-slate-600"
       >
         Cancel
       </button>
@@ -95,7 +106,7 @@
       <!-- Send Button -->
       <button
         type="submit"
-        class="cursor-pointer border border-transparent rounded-lg bg-[#310119] px-6 py-2.5 text-sm font-medium text-white transition-colors hover:border-white focus:ring-2 focus:ring-[#4D0526] focus:ring-offset-2 focus:outline-none"
+        class="cursor-pointer  rounded-lg bg-gradient-to-r from-cyan-500 to-blue-500 px-4 py-2.5 text-sm font-medium text-white transition-colors hover:border-white focus:ring-2 focus:ring-[#4D0526] focus:ring-offset-2 focus:outline-none"
       >
         Send
       </button>

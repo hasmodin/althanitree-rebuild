@@ -205,15 +205,15 @@ const Figure = sequelize.define(
     dobDisplayDate: {
       type: DataTypes.VIRTUAL,
       get() {
-        let ref = '';
-        if(this.dobHijiri) {
-          ref = `${this.dobHijiri.getFullYear().toString()}`
+        let ref = "";
+        if (this.dobHijiri) {
+          ref = `${this.dobHijiri.getFullYear().toString()}`;
         }
-        if(this.dobEnglish){
+        if (this.dobEnglish) {
           ref += ` - ${this.dobEnglish.getFullYear().toString()}`;
         }
         return ref;
-      }
+      },
     },
     dodDisplayDate: {
       type: DataTypes.VIRTUAL,

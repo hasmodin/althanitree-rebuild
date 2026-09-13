@@ -1,17 +1,19 @@
 <%- layout("layouts/client-boiler") %>
 <!-- Header Banner Section -->
-
-<!-- Header Banner Section -->
 <section class="min-h-screen w-full flex flex-col items-center  py-12 px-4 sm:px-6">
   
   <!-- Profile Frame Container -->
   <div class="relative w-34 h-34 sm:w-44 sm:h-44 flex items-center justify-center">
     <!-- Profile Photo -->
-    <img 
+  
+    <a href="/<%= figure.fid %>">
+        <img 
       src="<%= figure.profile_photo %>" 
       alt="<%= figure.name || 'Profile Photo' %>" 
       class="h-[82%] w-[82%] sm:h-40 sm:w-40 object-contain " 
-    />
+      />
+    </a>
+
     <!-- Main Outer Frame Overlay -->
    <%  if(figure && !figure.ruler) { %>
     <div class="absolute  inset-0 bg-[url('/images/frame_normal.png')] bg-contain bg-center bg-no-repeat"></div>
@@ -43,7 +45,7 @@
 <!-- Main Content Section -->
 <section class="min-h-screen bg-secondary px-4 py-8 sm:px-6 lg:px-8">
   <!-- Main Wrapped Container -->
-  <div class="mx-auto max-w-7xl rounded-2xl bg-white p-6 shadow-2xl transition-colors dark:bg-gray-800 sm:p-8 overflow-hidden">
+  <div class="mx-auto max-w-8xl rounded-2xl bg-white p-6 shadow-2xl transition-colors dark:bg-gray-800 sm:p-8 overflow-hidden">
     
     <!-- Main Grid Layout -->
     <div class="grid grid-cols-1 gap-8 lg:grid-cols-12 items-stretch">
@@ -103,7 +105,7 @@
         </div>
 
         <!-- Message Box Include -->
-        <div class="flex-1 overflow-hidden rounded-xl border border-gray-200 dark:border-gray-700">
+        <div class="rounded-xl border border-gray-200 dark:border-gray-700">
           <%- include("./includes/messageBox") %>
         </div>
       </div>
@@ -114,20 +116,20 @@
         <!-- Navigation Tabs -->
         <div class="flex items-center justify-center sm:justify-start gap-3 sm:gap-4 flex-wrap">
           <a
-            href="/<%= figure.fid %>/photos"
-            class="rounded-lg border border-[#4D0526] bg-white px-5 py-2 text-sm font-medium text-[#4D0526] shadow-xs transition-all hover:bg-[#4D0526] hover:text-white dark:bg-gray-700 dark:text-white dark:hover:bg-[#310119]"
+            href="/<%= figure.fid %>/photos" data-target="photos-section"
+            class="section-link rounded-lg border border-[#4D0526] bg-white px-5 py-2 text-sm font-medium text-[#4D0526] shadow-xs transition-all hover:bg-[#4D0526] hover:text-white dark:bg-gray-700 dark:text-white dark:hover:bg-[#310119]"
           >
             Photo
           </a>
           <a
-            href="/<%= figure.fid %>/posts"
-            class="rounded-lg border border-[#4D0526] bg-white px-5 py-2 text-sm font-medium text-[#4D0526] shadow-xs transition-all hover:bg-[#4D0526] hover:text-white dark:bg-gray-700 dark:text-white dark:hover:bg-[#310119]"
+            href="/<%= figure.fid %>/posts %>" data-target="posts-section"
+            class=" section-link rounded-lg border border-[#4D0526] bg-white px-5 py-2 text-sm font-medium text-[#4D0526] shadow-xs transition-all hover:bg-[#4D0526] hover:text-white dark:bg-gray-700 dark:text-white dark:hover:bg-[#310119]"
           >
             Article
           </a>
           <a
-            href="/<%= figure.fid %>"
-            class="rounded-lg border border-[#4D0526] bg-white px-5 py-2 text-sm font-medium text-[#4D0526] shadow-xs transition-all hover:bg-[#4D0526] hover:text-white dark:bg-gray-700 dark:text-white dark:hover:bg-[#310119]"
+            href="/<%= figure.fid %>" data-target="profile-section"
+            class=" section-link rounded-lg border border-[#4D0526] bg-white px-5 py-2 text-sm font-medium text-[#4D0526] shadow-xs transition-all hover:bg-[#4D0526] hover:text-white dark:bg-gray-700 dark:text-white dark:hover:bg-[#310119]"
           >
             Biography
           </a>
@@ -135,7 +137,19 @@
 
         <!-- Content Display Area -->
         <div class="flex-1 rounded-xl border border-gray-200 bg-gray-50 p-6 dark:border-gray-700 dark:bg-gray-900/50">
-          <!-- Biography, photos and article display here -->
+             <div id="profile-section">
+        <p class="dark:text-white text-pretty whitespace-pre-line"><%= figure.profile %></p>
+    </div>
+
+    <div id="photos-section" class="hidden">
+        <%- include('./includes/photoGallery', { photos: figure.photos }) %>
+        
+    </div>
+      <div id="photos-section" class="hidden">
+        <%- include('./includes/post', { posts: figure.posts }) %>
+        
+    </div>
+   
         </div>
 
       </div>
@@ -143,3 +157,18 @@
     </div>
   </div>
 </section>
+<script>
+    const sections = ['profile-section', 'photos-section', 'posts-section'];
+
+    document.querySelectorAll('.section-link').forEach(link => {
+        link.addEventListener('click', (e) => {
+            e.preventDefault();
+
+            const targetId = link.dataset.target;
+
+            sections.forEach(id => {
+                document.getElementById(id).classList.toggle('hidden', id !== targetId);
+            });
+        });
+    });
+</script>

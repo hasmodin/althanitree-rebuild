@@ -1,0 +1,9 @@
+<% if (posts && posts.length > 0) { %>
+    <div class="gallery grid grid-cols-1 sm:grid-cols-3 gap-6">
+        <% posts.forEach(post => { %>
+           <p class="dark:text-white text-sm sm:text-lg"><% post.content %></p>
+        <% }) %>
+    </div>
+<% } else { %>
+    <p class="dark:text-white"> No post available.</p>
+<% } %>

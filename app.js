@@ -100,9 +100,10 @@ app.get("/admin", isLoggedIn, (req, res) => {
 });
 
 // All Routes
-app.use("", figureRoutes);
-app.use("/", messageRoutes);
 app.use("/", feedbackRoutes);
+app.use("/", figureRoutes);
+app.use("/", messageRoutes);
+
 app.use("/admin/charts", chartRoutes);
 app.use("/email", emailRoute);
 app.use("/admin/users", userRoutes);
