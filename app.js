@@ -77,6 +77,11 @@ app.use((req, res, next) => {
 //   res.render("index");
 // });
 
+// Redirect root URL directly to figure ID 1
+app.get('/', (req, res) => {
+  return res.redirect(301, '/1');
+});
+
 // testing session routes
 app.get("/test-session", (req, res) => {
   req.session.test = "Session working!";
