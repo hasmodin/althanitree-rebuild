@@ -37,4 +37,15 @@
     <div class="absolute -bottom-2 sm:-bottom-4"><p class="text-white"><%= figure.first_name %></p></div>
   </div>
 
+<div class="mt-20">
+  <h2 class="text-white text-2xl">Child figure</h2>
+    <% if (figure.children && figure.children.length > 0) { %>
+    <% figure.children.forEach(child => { %>
+        <a href="/<%= child.id %>">
+          <p class="text-white"><%= child.first_name %></p>
+        </a>
+    <% }) %>
+<% } %>
+</div>
+
 </section>
