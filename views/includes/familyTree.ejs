@@ -1,5 +1,5 @@
 
-<section class="min-h-screen w-full flex flex-col items-center py-12 px-4 sm:px-6">
+<section class="h-full w-full flex flex-col items-center py-12 px-4 sm:px-6 sm:mb-2">
   <!-- Profile Frame Container -->
   <div class="relative w-36 h-36 sm:w-44 sm:h-44 flex items-center justify-center">
     <!-- Profile Photo -->
@@ -12,14 +12,18 @@
       />
     </a>
     <!-- Main Outer Frame Overlay -->
-    <% if (figure && !figure.ruler) { %>
-      <div class="absolute inset-0 bg-[url('/images/frame_normal.png')] bg-contain bg-center bg-no-repeat"></div>
+    <% if (!figure.ruler) { %>
+      <div class="absolute inset-0 bg-[url('/images/frame_normal.png')] bg-contain bg-center bg-no-repeat pointer-events-none"></div>
     <% } else { %>
-      <div class="absolute inset-0 bg-[url('/images/frame_royal.png')] bg-contain bg-center bg-no-repeat"></div>
+      <div class="absolute inset-0 bg-[url('/images/frame_royal.png')] bg-contain bg-center bg-no-repeat pointer-events-none"></div>
       <div class="absolute -top-7 sm:-top-7 w-20 h-6 sm:w-24 sm:h-6 bg-rose-950 pointer-events-none border-2 border-amber-500 p-0"></div>
       <p class="absolute -top-6 sm:-top-7 text-xs sm:text-sm text-white"><%= figure.significantDate %></p>
     <% } %>
 
+    <!-- if(figure.heirApparent){
+            <div class="absolute -top-7 sm:-top-7 w-20 h-6 sm:w-24 sm:h-6 bg-amber-300 pointer-events-none border border-amber-500 p-0"></div>
+      <p class="absolute -top-6 sm:-top-7 text-xs sm:text-sm text-white"><%= figure.significantDate %></p>
+    } -->
     
     <% if (figure && figure.dead) { %>
       <div class="absolute -bottom-6 sm:-bottom-8 w-full h-12 bg-[url('/images/frame_name_dead.png')] bg-contain bg-center bg-no-repeat"></div>
@@ -27,7 +31,7 @@
       <!-- Death Date Box & Text: Only renders if DOD date exists -->
       <% if (figure.death_date_confirm || figure.dodDisplayDate) { %>
         <div class="absolute -bottom-8 sm:-bottom-12 w-18 h-4 sm:w-24 sm:h-6 bg-mist-700 pointer-events-none border border-amber-500 p-0"></div>
-        <p class="absolute -bottom-8 sm:-bottom-12 text-xs sm:text-sm text-white"><%= figure.dodDisplayDate || figure.death_date_confirm %></p>
+        <p class="absolute -bottom-8 sm:-bottom-12 text-xs sm:text-sm text-white"><%= figure.dodDisplayDate %></p>
       <% } %>
     <% } else { %> 
       <div class="absolute -bottom-6 sm:-bottom-8 w-full h-12 bg-[url('/images/frame_name_alive.png')] bg-contain bg-center bg-no-repeat pointer-events-none"></div>
@@ -37,15 +41,77 @@
     <div class="absolute -bottom-2 sm:-bottom-4"><p class="text-white"><%= figure.first_name %></p></div>
   </div>
 
-<div class="mt-20">
-  <h2 class="text-white text-2xl">Child figure</h2>
+
+  
+ <!-- Children Section -->
+  <div id="children" class="mt-24 px-4  flex-wrap  gap-y-16  flex flex-row-reverse items-center justify-center  gap-2">
     <% if (figure.children && figure.children.length > 0) { %>
     <% figure.children.forEach(child => { %>
-        <a href="/<%= child.id %>">
-          <p class="text-white"><%= child.first_name %></p>
+      <div class="relative w-36 h-36 sm:w-44 sm:h-44 flex items-center justify-center">
+        <a href="/<%= child.id %>" class="absolute left-[14%] right-[14%] top-0 bottom-0 sm:left-[13%] sm:right-[13%] sm:top-0 sm:bottom-0 z-0 overflow-hidden flex items-center justify-center">
+          <img src="<%= child.profile_photo ? child.profile_photo : 'images/default.png'%>" alt="<%= child.first_name %>"  class="w-full h-full object-cover object-top block">
         </a>
+
+      <%  if(child.ruler || child.heirApparent) { %>
+          <div class="absolute inset-0 bg-[url('/images/frame_royal.png')] bg-contain bg-center bg-no-repeat pointer-events-none "></div>
+       <% } else { %>
+          <div class="absolute inset-0 bg-[url('/images/frame_normal.png')] bg-contain bg-center bg-no-repeat pointer-events-none "></div>
+       <% } %>
+
+         <% if (child && !child.ruler) { %>
+      <div class="absolute inset-0 bg-[url('/images/frame_normal.png')] bg-contain bg-center bg-no-repeat pointer-events-none"></div>
+    <% } else { %>
+      <div class="absolute inset-0 bg-[url('/images/frame_royal.png')] bg-contain bg-center bg-no-repeat pointer-events-none"></div>
+      <div class="absolute -top-7 sm:-top-7 w-20 h-6 sm:w-24 sm:h-6 bg-rose-950 pointer-events-none border-2 border-amber-500 p-0"></div>
+      <p class="absolute -top-6 sm:-top-7 text-xs sm:text-sm text-white"><%= child.significantDate %></p>
+    <% } %>
+
+
+      <% if (child && child.dead) { %>
+      <div class="absolute -bottom-6 sm:-bottom-8 w-full h-12 bg-[url('/images/frame_name_dead.png')] bg-contain bg-center bg-no-repeat"></div>
+      
+      <!-- Death Date Box & Text: Only renders if DOD date exists -->
+      <% if (child.dodDisplayDate) { %>
+        <div class="absolute -bottom-8 sm:-bottom-12 w-18 h-4 sm:w-24 sm:h-6 bg-mist-700 pointer-events-none border border-amber-500 p-0"></div>
+        <p class="absolute -bottom-8 sm:-bottom-12 text-xs sm:text-sm text-white"><%= child.dodDisplayDate %></p>
+      <% } %>
+    <% } else { %> 
+      <div class="absolute -bottom-6 sm:-bottom-8 w-full h-12 bg-[url('/images/frame_name_alive.png')] bg-contain bg-center bg-no-repeat pointer-events-none"></div>
+    <% } %> 
+      <div class="absolute -bottom-11 sm:-bottom-14 w-full h-12 bg-[url('/images/frame_name_bottom.png')] bg-contain bg-center bg-no-repeat pointer-events-none"></div>
+    <div class="absolute -bottom-2 sm:-bottom-4"><p class="text-white"><%= child.first_name %></p></div>
+        </div>
     <% }) %>
+   
+<% } %>
+ </div>
+</section>
+
+ <!-- Figure Navigation bar -->
+<% if (figure.fid) { %>
+<div class="flex flex-row-reverse items-center justify-center">
+    <!-- Elder Sibling Arrow -->
+  <a href="<%= (typeof older !== 'undefined' && older) ? '/' + older.id : '#' %>">
+    <img src="/images/arrow-elder.png" alt="Older Sibling">
+  </a>
+
+  <!-- Father Link -->
+  <a href="/<%= figure.fid %>">
+    <img src="/images/arrow-father.png" alt="Father">
+  </a>
+
+  <!-- Younger Sibling Arrow -->
+  <a href="<%= (typeof younger !== 'undefined' && younger) ? '/' + younger.id : '#' %>">
+    <img src="/images/arrow-younger.png" alt="Younger Sibling">
+  </a>
+<% } else { %>
+  <!-- Root Ancestor Back Link -->
+<div class="flex items-center justify-center">
+   <a href="/" class="text-center">
+    <img src="/images/backToMain.png" alt="Back to Main"">
+  </a>
+</div>
 <% } %>
 </div>
 
-</section>
+

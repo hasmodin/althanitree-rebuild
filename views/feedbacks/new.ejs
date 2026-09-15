@@ -9,7 +9,7 @@
       Thank you for giving your feedback.
     </h1>
 
-    <form action="/feedbacks" method="POST" class="space-y-5">
+    <form dir="rtl" action="/feedbacks" method="POST" class="space-y-5">
 
       <!-- Name Field -->
       <div>
@@ -105,14 +105,14 @@
   </div>
 </section>
 
-<section id="done-feedbacks" class="bg-secondary px-3 sm:px-6 lg:px-8 pb-12 overflow-hidden">
+<section  id="done-feedbacks" class="bg-secondary px-3 sm:px-6 lg:px-8 pb-12 overflow-hidden">
   <div class="max-w-7xl mx-auto dark:bg-gray-800 rounded-xl bg-white border-gray-100 shadow-2xl">
     <div class="flex flex-col gap-6 p-4 sm:p-8 rounded-2xl">
       <h1 class="text-lg sm:text-2xl font-bold dark:text-white text-center">
         The complete messages from users.
       </h1>
       <% for(feedback of feedbacks) { %> 
-        <div class="flex flex-col gap-3 border border-gray-300 sm:border-gray-400 p-4 sm:p-6 rounded-2xl overflow-hidden">
+        <div  class="flex  flex-col gap-3 border border-gray-300 sm:border-gray-400 p-4 sm:p-6 rounded-2xl overflow-hidden">
           <h1 class="text-lg font-semibold sm:font-bold sm:text-xl dark:text-white">
             <%= feedback.name %>
           </h1>
@@ -121,8 +121,8 @@
             <%= feedback.createdAt ? new Date(feedback.createdAt).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) : 'Date N/A' %>
           </p>
           <!-- Message Wrapping Fix -->
-          <p class="text-base sm:text-lg text-gray-600 dark:text-gray-200 b whitespace-pre-wrap">
-            <%= feedback.message %>
+          <p class="text-base sm:text-lg text-gray-600 dark:text-gray-200 ">
+            <%= feedback.message  %>
           </p>
         </div>
       <% } %>

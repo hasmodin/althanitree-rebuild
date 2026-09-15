@@ -215,18 +215,18 @@ const Figure = sequelize.define(
         return ref;
       },
     },
-    dodDisplayDate: {
-      type: DataTypes.VIRTUAL,
-      get() {
-        let ref = "";
-        if (this.dodHijiri) {
-          ref = `${this.dodHijiri.getFullYear().toString()}`;
+    dodDisplayDate:{
+        type: DataTypes.VIRTUAL,
+        get() {
+            let ref = '';
+            if(this.dodHijiri){
+                ref = `${this.dodHijiri.getFullYear().toString()}`;
+            }
+            if(this.dodEnglish){
+                ref += ` - ${this.dodEnglish.getFullYear().toString()}`;
+            }
+            return ref;
         }
-        if (this.dodEnglish) {
-          ref += ` - ${this.dodEnglish.getFullYear().toString()}`;
-        }
-        return ref;
-      },
     },
   },
   {

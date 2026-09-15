@@ -14,50 +14,21 @@ export const showFigure = async (req, res) => {
       req.params.id,
 
       {
-        attributes: [
-          "id",
-          "fid",
-          "first_name",
-          "second_name",
-          "third_name",
-          "fourth_name",
-          "last_name",
-          "full_name",
-          "brother_hierchy",
-          "dobHijiri",
-          "dobEnglish",
-          "dead",
-          "dodHijiri",
-          "dodEnglish",
-          "ruler",
-          "rulerFrom",
-          "rulerTo",
-          "heirApparent",
-          "rulerFromEnglish",
-          "rulerToEnglish",
-          "profile",
-          "profile_photo",
-          "heirFrom",
-          "heirTo",
-          "heirFromEnglish",
-          "heirToEnglish",
-        ],
-
         include: [
-          { model: Figure, as: "father" },
+          //{ model: Figure, as: "father" },
           { model: Figure, as: "children", order: [["id", "ASC"]] },
           { model: Photo },
           { model: Post },
         ],
       },
     );
-
     if (!figure) {
       req.flash("errMsg", "Figure not found.");
       return res.redirect(`/${req.params.id}`);
     }
 
     if (req.params.id == 1) {
+      // ancestors
       ancestors = await Figure.findAll({
         where: {
           fid: null,
@@ -76,7 +47,7 @@ export const showFigure = async (req, res) => {
         order: [["brother_hierchy", "DESC"]],
       });
     }
-    // Younder
+    // Younger
     younger = await Figure.findOne({
       where: {
         fid: figure.fid,

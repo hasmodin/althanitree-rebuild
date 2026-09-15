@@ -6,10 +6,10 @@
 <!-- Main Content Section -->
 <section class="min-h-screen bg-secondary px-4 py-8 sm:px-6 lg:px-8">
   <!-- Main Wrapped Container -->
-  <div class="mx-auto max-w-8xl rounded-2xl bg-white p-6 shadow-2xl transition-colors dark:bg-gray-800 sm:p-8 overflow-hidden">
+  <div class="max-w-8xl mx-auto rounded-2xl bg-white p-6 shadow-2xl transition-colors dark:bg-gray-800 sm:p-8 overflow-hidden">
     
     <!-- Main Grid Layout -->
-    <div class="grid grid-cols-1 gap-8 lg:grid-cols-12 items-stretch">
+    <div dir="rtl" class="grid grid-cols-1 gap-8 lg:grid-cols-12 items-stretch">
       
       <!-- LEFT SIDE: Profile Card & Message Box -->
       <div class="flex flex-col gap-6 lg:col-span-5 xl:col-span-5">
@@ -101,7 +101,7 @@
         <!-- Content Display Area -->
         <div class="flex-1 rounded-xl border border-gray-200 bg-gray-50 p-6 dark:border-gray-700 dark:bg-gray-900/50">
              <div id="profile-section">
-        <p class="dark:text-white text-pretty whitespace-pre-line"><%= figure.profile %></p>
+        <p class="dark:text-white text-pretty whitespace-pre-line"><%= figure.profile ?  figure.profile.replace(/\r\n/g, '<br/>') : '' %></p>
     </div>
 
     <div id="photos-section" class="hidden">
