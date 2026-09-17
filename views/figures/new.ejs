@@ -1,0 +1,592 @@
+<%- layout("layouts/admin-boiler") %>
+<!-- Load your external JS file -->
+      <script src="/js/convertDate.js"></script>
+<section
+  class="max-w-7xl mx-auto bg-white dark:bg-gray-800 rounded-2xl shadow-2xl overflow-hidden my-8"
+  dir="rtl"
+>
+  <!-- Header Banner -->
+  <div class="bg-linear-to-r from-cyan-500 to-blue-600 px-6 py-6 text-center">
+    <h1 class="text-xl sm:text-2xl text-white font-bold tracking-wide">
+      Creating a Figure
+    </h1>
+  </div>
+
+  <div class="p-6 sm:p-8">
+    <form action="/admin/figures" method="POST" class="space-y-8" dir="rtl">
+      <!-- SECTION 1: Family & Relations -->
+      <div
+        class="bg-gray-50 dark:bg-gray-700/40 p-5 rounded-xl border border-gray-200 dark:border-gray-700"
+      >
+        <h2
+          class="text-base font-semibold text-gray-800 dark:text-gray-100 mb-4 border-b pb-2 border-gray-200 dark:border-gray-600"
+        >
+          Family & Relations
+        </h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+          <!-- Father Search -->
+          <div class="space-y-1">
+            <label
+              for="father"
+              class="input-label"
+              >Father</label
+            >
+            <div class="flex gap-2">
+              <input
+                type="search"
+                id="father"
+                name="father"
+                placeholder="Search father..."
+                class="input-style"
+              />
+              <button
+                type="button"
+                class="btn-primary"
+              >
+                Search
+              </button>
+            </div>
+          </div>
+
+          <!-- Brother Hierarchy -->
+          <div class="space-y-1">
+            <label
+              for="brother_hierchy"
+              class="input-label"
+              >Brother Hierarchy</label
+            >
+            <input
+              type="number"
+              id="brother_hierchy"
+              name="brother_hierchy"
+              placeholder="Order e.g. 1"
+             class="input-style"
+            />
+          </div>
+
+          <!-- Mother -->
+          <div class="space-y-1">
+            <label
+              for="mother"
+              class="input-label"
+              >Mother</label
+            >
+            <input
+              type="text"
+              id="mother"
+              name="mother_name"
+              placeholder="Mother's name"
+              class="input-style"
+            />
+          </div>
+
+          <!-- Member Group -->
+          <div class="space-y-1">
+            <label
+              for="member-group"
+              class="input-label"
+              >Member Group</label
+            >
+            <input
+              type="text"
+              id="member-group"
+              name="member_group"
+              placeholder="Group name"
+            class="input-style"            />
+          </div>
+        </div>
+      </div>
+
+      <!-- SECTION 2: Personal Names -->
+      <div
+        class="bg-gray-50 dark:bg-gray-700/40 p-5 rounded-xl border border-gray-200 dark:border-gray-700"
+      >
+        <h2
+          class="text-base font-semibold text-gray-800 dark:text-gray-100 mb-4 border-b pb-2 border-gray-200 dark:border-gray-600"
+        >
+          Personal Name
+        </h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="space-y-1">
+            <label
+              for="first-name"
+             class="input-label" 
+              >First Name</label
+            >
+            <input
+              type="text"
+              id="first-name"
+              name="first_name"
+              placeholder="First name"
+              class="input-style"
+            />
+          </div>
+
+          <div class="space-y-1">
+            <label
+              for="second-name"
+              class="input-label"
+              >Second Name</label
+            >
+            <input
+              type="text"
+              id="second-name"
+              name="second_name"
+              placeholder="Second name"
+      class="input-style"
+            />
+          </div>
+
+          <div class="space-y-1">
+            <label
+              for="third-name"
+              class="input-label"
+              >Third Name</label
+            >
+            <input
+              type="text"
+              id="third-name"
+              name="third_name"
+              placeholder="Third name"
+                class="input-style"
+            />
+          </div>
+
+          <div class="space-y-1">
+            <label
+              for="fourth-name"
+              class="input-label"
+              >Fourth Name</label
+            >
+            <input
+              type="text"
+              id="fourth-name"
+              name="fourth_name"
+              placeholder="Fourth name"
+              class="input-style"
+            />
+          </div>
+        </div>
+      </div>
+
+      <!-- SECTION 3: Dates (Birth & Death) -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Date of Birth (Always Visible) -->
+        <div
+          class="bg-gray-50 dark:bg-gray-700/40 p-5 rounded-xl border border-gray-200 dark:border-gray-700 space-y-4"
+        >
+          <div
+            class="flex items-center justify-between border-b pb-2 border-gray-200 dark:border-gray-600"
+          >
+            <h3
+              class="text-base font-semibold text-gray-800 dark:text-gray-100"
+            >
+              Date of Birth
+            </h3>
+            <div class="flex items-center space-x-2">
+              <input
+                type="checkbox"
+                id="birth_date_confirm"
+                name="birth_date_confirm"
+                class="input-style"
+              />
+              <label
+                for="birth_date_confirm"
+               class="input-label" 
+                >Confirmed</label
+              >
+            </div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label
+                for="dobEnglish"
+                class="block text-xs text-gray-500 dark:text-gray-400 mb-1"
+                >Gregorian (English)</label
+              >
+              <input
+                type="date"
+                id="dobEnglish"
+                name="dobEnglish"
+                oninput="convertGregorianToHijiri(this.value, 'dobHijiri')"
+                class="input-style"
+              />
+            </div>
+            <div>
+              <label
+                for="dobHijiri"
+                class="block text-xs text-gray-500 dark:text-gray-400 mb-1"
+                >Hijiri</label
+              >
+              <input
+                type="text"
+                id="dobHijiri"
+                name="dobHijiri"
+                placeholder="DD-MM-YYYY"
+                dir="auto"
+                class="input-style"
+              />
+            </div>
+          </div>
+        </div>
+
+        <!-- Date of Death (Alpine State Container) -->
+        <div
+          x-data="{ isDead: false }"
+          class="bg-gray-50 dark:bg-gray-700/40 p-5 rounded-xl border border-gray-200 dark:border-gray-700 space-y-4"
+        >
+          <div
+            class="flex items-center justify-between border-b pb-2 border-gray-200 dark:border-gray-600"
+          >
+            <h3
+              class="text-base font-semibold text-gray-800 dark:text-gray-100"
+            >
+              Date of Death
+            </h3>
+            <!-- TOGGLE SWITCH -->
+            <label
+              for="death_date_confirm"
+              class="inline-flex items-center cursor-pointer gap-2"
+            >
+              <span
+                class="text-xs font-semibold text-gray-600 dark:text-gray-300 uppercase"
+                >Deceased</span
+              >
+              <div class="relative">
+                <input
+                  type="checkbox"
+                  id="death_date_confirm"
+                  name="death_date_confirm"
+                  x-model="isDead"
+                  class="sr-only peer"
+                />
+                <div
+                  class="w-11 h-6 bg-gray-300 peer-focus:outline-none rounded-full peer dark:bg-gray-600 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"
+                ></div>
+              </div>
+            </label>
+          </div>
+
+          <!-- HIDDEN UNTIL CHECKED -->
+          <div
+            x-show="isDead"
+            x-cloak
+            class="grid grid-cols-1 sm:grid-cols-2 gap-3 transition-all duration-300"
+          >
+            <div>
+              <label
+                for="dodEnglish"
+                class="block text-xs text-gray-500 dark:text-gray-400 mb-1"
+                >Gregorian (English)</label
+              >
+              <input
+                type="date"
+                id="dodEnglish"
+                name="dodEnglish"
+                oninput="convertGregorianToHijiri(this.value, 'dodHijiri')"
+                class="input-style"
+              />
+            </div>
+            <div>
+              <label
+                for="dodHijiri"
+                class="block text-xs text-gray-500 dark:text-gray-400 mb-1"
+                >Hijiri</label
+              >
+              <input
+                type="text"
+                id="dodHijiri"
+                name="dodHijiri"
+                placeholder="DD-MM-YYYY"
+                
+                dir="auto"
+                class="input-style"
+              />
+            </div>
+
+            <!-- Cause of Death Input -->
+            <div>
+              <label
+                for="death_cause"
+                class="block text-xs text-gray-500 dark:text-gray-400 mb-1"
+                >Death Cause</label
+              >
+              <input
+                type="text"
+                id="death_cause"
+                name="death_cause"
+                placeholder="e.g. Natural "
+                class="input-style"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SECTION 4: Ruler & Crown Prince -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- State of Ruler (Alpine State Container) -->
+        <div
+          x-data="{ isRuler: false }"
+          class="bg-gray-50 dark:bg-gray-700/40 p-5 rounded-xl border border-gray-200 dark:border-gray-700 space-y-4"
+        >
+          <div
+            class="flex items-center justify-between border-b pb-2 border-gray-200 dark:border-gray-600"
+          >
+            <h3
+              class="text-base font-semibold text-gray-800 dark:text-gray-100"
+            >
+              State Ruler
+            </h3>
+            <!-- TOGGLE SWITCH -->
+            <label
+              for="ruler"
+              class="inline-flex items-center cursor-pointer gap-2"
+            >
+              <span
+                class="text-xs font-semibold text-gray-600 dark:text-gray-300 uppercase"
+                >Is Ruler</span
+              >
+              <div class="relative">
+                <input
+                  type="checkbox"
+                  id="ruler"
+                  name="ruler"
+                  x-model="isRuler"
+                  class="sr-only peer"
+                />
+                <div
+                  class="w-11 h-6 bg-gray-300 peer-focus:outline-none rounded-full peer dark:bg-gray-600 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"
+                ></div>
+              </div>
+            </label>
+          </div>
+
+          <!-- HIDDEN UNTIL CHECKED -->
+          <div
+            x-show="isRuler"
+            x-cloak
+            class="grid grid-cols-1 sm:grid-cols-2 gap-3 transition-all duration-300"
+          >
+            <div>
+              <label class="block text-xs text-gray-500 dark:text-gray-400 mb-1"
+                >Rule From (Eng)</label
+              >
+              <div class="space-y-2">
+                <input
+                  type="date"
+                  id="ruleFromEnglish"
+                  name="ruleFromEnglish"
+                  oninput="convertGregorianToHijiri(this.value, 'ruleFromHijiri')"
+                  class="input-style"
+                />
+                  <label class="block text-xs text-gray-500 dark:text-gray-400 mb-1"
+                >Rule From (Hijiri)</label
+              >
+                <input
+                  type="text"
+                  id="ruleFromHijiri"
+                  name="ruleFromHijiri"
+                   placeholder="DD-MM-YYYY"
+                  dir="auto"
+                  class="input-style"
+                />
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs text-gray-500 dark:text-gray-400 mb-1"
+                >Rule To (Eng)</label
+              >
+              <div class="space-y-2">
+                <input
+                  type="date"
+                  id="ruleToEnglish"
+                  name="ruleToEnglish"
+                  oninput="convertGregorianToHijiri(this.value, 'ruleToHijiri')"
+                  class="input-style"
+                />
+                <label class="block text-xs text-gray-500 dark:text-gray-400 mb-1"
+                >Rule To (Hijiri)</label
+              >
+                <input
+                  type="text"
+                  id="ruleToHijiri"
+                  name="ruleToHijiri"
+                  placeholder="DD-MM-YYYY"
+                  dir="auto"
+                  class="input-style"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Crown Prince (Alpine State Container) -->
+        <div
+          x-data="{ isCrownPrince: false }"
+          class="bg-gray-50 dark:bg-gray-700/40 p-5 rounded-xl border border-gray-200 dark:border-gray-700 space-y-4"
+        >
+          <div
+            class="flex items-center justify-between border-b pb-2 border-gray-200 dark:border-gray-600"
+          >
+            <h3
+              class="text-base font-semibold text-gray-800 dark:text-gray-100"
+            >
+              Crown Prince
+            </h3>
+            <!-- TOGGLE SWITCH -->
+            <label
+              for="heir_apparent"
+              class="inline-flex items-center cursor-pointer gap-2"
+            >
+              <span
+                class="text-xs font-semibold text-gray-600 dark:text-gray-300 uppercase"
+                >Is Crown Prince</span
+              >
+              <div class="relative">
+                <input
+                  type="checkbox"
+                  id="heir_apparent"
+                  name="heirApparent"
+                  x-model="isCrownPrince"
+                  class="sr-only peer"
+                />
+                <div
+                  class="w-11 h-6 bg-gray-300 peer-focus:outline-none rounded-full peer dark:bg-gray-600 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"
+                ></div>
+              </div>
+            </label>
+          </div>
+
+          <!-- HIDDEN UNTIL CHECKED -->
+          <div
+            x-show="isCrownPrince"
+            x-cloak
+            class="grid grid-cols-1 sm:grid-cols-2 gap-3 transition-all duration-300"
+          >
+            <div>
+              <label class="block text-xs text-gray-500 dark:text-gray-400 mb-1"
+                >Tenure From (Eng)</label
+              >
+              <div class="space-y-2">
+                <input
+                  type="date"
+                  id="heirFromEnglish"
+                  name="heirFromEnglish"
+                  oninput="convertGregorianToHijiri(this.value,'heirFromHijiri' )"
+                  class="input-style"
+                />
+                 <label class="block text-xs text-gray-500 dark:text-gray-400 mb-1"
+                >Tenure From (Hijri)</label
+              >
+                <input
+                  type="text"
+                  id="heirFromHijiri"
+                  name="heirFromHijiri"
+                  dir="auto"
+                  placeholder="DD-MM-YYYY"
+                  class="input-style"
+                />
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs text-gray-500 dark:text-gray-400 mb-1"
+                >Tenure To (Eng)</label
+              >
+              <div class="space-y-2">
+                <input
+                  type="date"
+                  id="heirToEnglish"
+                  name="heirToEnglish"
+                  oninput="convertGregorianToHijiri(this.value, 'heirToHijiri')"
+                  class="input-style"
+                />
+                 <label class="block text-xs text-gray-500 dark:text-gray-400 mb-1"
+                >Tenure To (Hijiri)</label
+              >
+                <input
+                  type="text"
+                  id="heirToHijiri"
+                  name="heirToHijiri"
+                  dir="auto"
+                  placeholder="DD-MM-YYYY"
+                  class="input-style"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SECTION 5: Biography Rich Text Area -->
+      <div
+        class="bg-gray-50 dark:bg-gray-700/40 p-5 rounded-xl border border-gray-200 dark:border-gray-700 space-y-2"
+      >
+        <label
+          class="block text-xs font-semibold text-gray-600 dark:text-gray-300 uppercase"
+          >Biography</label
+        >
+
+        <!-- Quill Editor Container -->
+        <div
+        
+          class="bg-white dark:bg-gray-800 text-gray-900 dark:text-white rounded-lg border border-gray-300 dark:border-gray-600 overflow-hidden"
+        >
+          <div id="editor-container" class="min-h-48 dir="rtl"></div>
+        </div>
+
+        <!-- Hidden Textarea to capture HTML payload for backend POST request -->
+        <textarea id="biography" name="biography" class="hidden"></textarea>
+      </div>
+
+      <!-- Form Actions -->
+      <div
+        class="flex items-center justify-end space-x-4 pt-4 border-t border-gray-200 dark:border-gray-700"
+      >
+        <button
+          type="reset"
+          class="btn-secondary"
+        >
+          Cancel
+        </button>
+        <button
+          type="submit"
+          class="btn-primary"
+        >
+          Save Figure
+        </button>
+      </div>
+    </form>
+  </div>
+</section>
+
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    // 1. Initialize Quill Editor
+    const quill = new Quill("#editor-container", {
+      theme: "snow",
+      placeholder: "Write figure biography here...",
+      modules: {
+        toolbar: [
+          [{ header: [1, 2, 3, false] }],
+          ["bold", "italic", "underline", "strike"],
+          [{ list: "ordered" }, { list: "bullet" }],
+          [{ align: [] }],
+          [{ 'direction': 'rtl' }],
+          ["link", "clean"],
+        ],
+
+      },
+      
+    });
+    // 2. Sync Quill content to hidden textarea on form submit
+    const form = document.querySelector("form");
+    const hiddenTextArea = document.getElementById("biography");
+
+    form.addEventListener("submit", function () {
+      // Passes full HTML output toreq.body.biography
+      hiddenTextArea.value = quill.root.innerHTML;
+    });
+   
+  });
+</script>

@@ -69,13 +69,10 @@ app.use((req, res, next) => {
   res.locals.errMsg = req.flash("errMsg");
   res.locals.cloudFlare_site_key = process.env.CLOUDFLARE_SITE_KEY;
   res.locals.ADMIN_EMAIL = process.env.ADMIN_EMAIL;
+  res.locals.t = req.t; // for translation
   next();
 });
 
-// Index route
-// app.get("/", (req, res) => {
-//   res.render("index");
-// });
 
 // Redirect root URL directly to figure ID 1
 app.get('/', (req, res) => {

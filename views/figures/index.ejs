@@ -1,0 +1,91 @@
+<%- layout("layouts/admin-boiler") %>
+
+<section class="max-w-7xl mx-auto bg-white dark:bg-gray-800 rounded-2xl shadow-2xl overflow-hidden my-8">
+  
+  <!-- Top Header Banner -->
+  <div class="w-full px-6 py-4 bg-linear-to-r from-cyan-500 to-blue-600 flex flex-col sm:flex-row items-center justify-between gap-4">
+    <h1 class="text-white text-lg sm:text-xl font-bold tracking-wide">
+      Figures Management
+    </h1>
+    
+    <!-- Search Bar -->
+    <div class="w-full sm:w-auto">
+        <form action="/admin/figures/search">
+      <input 
+        type="search" 
+        name="search" 
+        placeholder="Search by full_name..." 
+        class="w-full sm:w-96 px-4 py-2 text-sm bg-white/90 dark:bg-gray-700/90 text-gray-900 dark:text-white placeholder-gray-500 dark:placeholder-gray-400 border border-transparent rounded-lg focus:outline-none focus:ring-2 focus:ring-white/50 transition-all"
+      />
+      <button class="px-3 py-1.5 bg-linear-to-r from-cyan-500 to-blue-500 rounded-lg text-white">Search</button>
+       </form>
+    </div>
+  </div>
+
+  <!-- Full-Width List Stack -->
+  <div class="p-6 flex flex-col gap-3">
+    <% for(let figure of figures) { %> 
+      <!-- Full-Width Figure Row -->
+      <div class="w-full flex items-center justify-between px-5 py-3 bg-gray-50 dark:bg-gray-700/50 border border-gray-200 dark:border-gray-700 rounded-xl hover:bg-gray-700 transition-shadow">
+        
+        <!-- LEFT SIDE: Action Buttons -->
+        <div class="flex items-center space-x-2 shrink-0">
+          <!-- Edit Action -->
+          <a 
+            href="/admin/figures/<%= figure.id %>/edit" 
+            class="p-2 text-blue-600 dark:text-blue-400 hover:bg-blue-100/60 dark:hover:bg-blue-900/40 rounded-lg transition-colors"
+            title="Edit figure"
+          >
+            <i class="fa-solid fa-pen-to-square text-base"></i>
+          </a>
+
+                    <a 
+            href="/<%= figure.id %>" 
+            class="p-2 text-blue-600 dark:text-blue-400 hover:bg-blue-100/60 dark:hover:bg-blue-900/40 rounded-lg transition-colors"
+            title="view figure"
+          >
+            <i class="fa-regular fa-eye text-base"></i>
+          </a>
+          
+          <!-- Delete Action -->
+          <form action="/admin/figures/<%= figure.id %>?_method=DELETE" method="POST" class="inline">
+            <button 
+              type="submit" 
+              class="p-2 text-red-600 dark:text-red-400 hover:bg-red-100/60 dark:hover:bg-red-900/40 rounded-lg transition-colors focus:outline-none" 
+              title="Delete figure"
+              onclick="return confirm('Are you sure you want to delete <%= figure.full_name %>?')"
+            >
+              <i class="fa-solid fa-trash text-base"></i>
+            </button>
+          </form>
+        </div>
+
+        <!-- RIGHT SIDE: Photo & Full Name -->
+        <div class="flex items-center gap-4">
+          <h2 class="text-sm sm:text-base font-semibold text-gray-800 dark:text-gray-100 truncate text-right text-wrap">
+            <%= figure.full_name %>
+          </h2>
+          <img 
+            src="<%= figure.profile_photo || '/images/default.jpg' %>" 
+            alt="<%= figure.full_name %>" 
+            class="w-10 h-10 sm:w-12 sm:h-12  object-cover border border-gray-300 dark:border-gray-600 shrink-0"
+          />
+        </div>
+
+      </div>
+    <% } %>
+
+        <!-- Load More Button -->
+  <% if (hasMore) { %>
+    
+      <a 
+        href="/admin/figures?page=<%= currentPage + 1 %>" 
+        class="w-full text-center px-5 py-2 text-xs font-semibold text-gray-700 dark:text-gray-200 bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 rounded-b-2xl transition-colors border border-gray-200 dark:border-gray-700 shadow-sm"
+      >
+       <span class="text-center">Load More</span>
+      </a>
+   
+  <% } %>
+  </div>
+
+</section>

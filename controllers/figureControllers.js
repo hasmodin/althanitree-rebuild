@@ -3,6 +3,35 @@ import Photo from "../models/Photo.js";
 import Post from "../models/Post.js";
 import { Op } from "sequelize";
 
+export const getNewForm = (req, res) => {
+  res.render("figures/new");
+};
+
+export const getFigures = async (req, res) => {
+  try {
+    const page = parseInt(req.query.page, 10) || 1;
+    const limit = 30;
+    const offset = (page - 1) * limit;
+
+    const { count, rows: figures } = await Figure.findAndCountAll({
+      limit,
+      offset,
+      attributes: ["id", "profile_photo", "full_name"],
+    });
+    const totalPages = Math.ceil(count / limit);
+    const hasMore = page < totalPages;
+    res.render("figures/index", {
+      figures,
+      currentPage: page,
+      hasMore,
+    });
+  } catch (error) {
+    console.log(error);
+    req.flash("errMsg", error.message);
+    res.redirect("/admin/figures");
+  }
+};
+
 export const showFigure = async (req, res) => {
   //   console.log("---> ROUTE HITS <---");
   //   console.log(req.params.id);
@@ -68,4 +97,48 @@ export const showFigure = async (req, res) => {
     req.flash("errMsg", error.message);
     res.redirect(`/${req.params.id}`);
   }
+};
+
+export const getEditForm = async (req, res) => {
+  console.log("--->HITS ROUTE<---");
+  try {
+    const figure = await Figure.findByPk(req.params.id);
+    if (!figure) {
+      req.flash("errMsg", "Figure not found.");
+      return res.redirect("/admin/figures");
+    }
+
+    res.render("figures/edit", { figure });
+  } catch (error) {
+    console.log(error);
+    req.flash("errMsg", error.message);
+    res.redirect("/admin/figures");
+  }
+};
+
+
+export const createFigure = async(req, res) => {
+  try {
+   console.log(req.body);
+   return res.redirect("/admin/figures/new")
+  } catch (error) {
+    console.log(error)
+    res.redirect("/admin/figures/new")
+  }
+}
+
+export const searchFigure = async (req, res) => {
+try {
+    const name = req.query.search;
+  const figures = await Figure.findAll({
+    where: {
+      full_name: name,
+    },
+  attributes: ['id', 'profile_photo', 'full_name']
+  });
+  res.render("figures/index", { figures, hasMore:'', currentPage:1, });
+} catch (error) {
+  // console.log(error);
+  res.redirect("/admin/figures");
+}
 };
