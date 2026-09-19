@@ -8,16 +8,20 @@
       Figures Management
     </h1>
     
+    <div>
+      <a href="/admin/figures/new" class="btn-primary">+ Add Figure</a>
+    </div>
+
     <!-- Search Bar -->
-    <div class="w-full sm:w-auto">
+    <div class="w-full sm:w-auto relative" dir="rtl">
         <form action="/admin/figures/search">
       <input 
         type="search" 
         name="search" 
         placeholder="Search by full_name..." 
-        class="w-full sm:w-96 px-4 py-2 text-sm bg-white/90 dark:bg-gray-700/90 text-gray-900 dark:text-white placeholder-gray-500 dark:placeholder-gray-400 border border-transparent rounded-lg focus:outline-none focus:ring-2 focus:ring-white/50 transition-all"
+        class="w-full sm:w-96 px-3 py-2 text-sm bg-white/90 dark:bg-gray-700/90 text-gray-900 dark:text-white placeholder-gray-500 dark:placeholder-gray-400 border border-transparent rounded-lg focus:outline-none focus:ring-2 focus:ring-white/50 transition-all"
       />
-      <button class="px-3 py-1.5 bg-linear-to-r from-cyan-500 to-blue-500 rounded-lg text-white">Search</button>
+      <button class="absolute -left-0.5 px-3 py-2 bg-linear-to-r from-cyan-500 to-blue-500 rounded-l-lg text-white hover:underline cursor-pointer z-9">Search</button>
        </form>
     </div>
   </div>
@@ -68,7 +72,7 @@
           <img 
             src="<%= figure.profile_photo || '/images/default.jpg' %>" 
             alt="<%= figure.full_name %>" 
-            class="w-10 h-10 sm:w-12 sm:h-12  object-cover border border-gray-300 dark:border-gray-600 shrink-0"
+            class="w-10 h-10 sm:w-12 sm:h-12  object-cover border border-gray-300 rounded-lg dark:border-gray-600 shrink-0"
           />
         </div>
 

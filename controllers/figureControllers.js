@@ -107,7 +107,7 @@ export const getEditForm = async (req, res) => {
       req.flash("errMsg", "Figure not found.");
       return res.redirect("/admin/figures");
     }
-
+    console.log(figure);
     res.render("figures/edit", { figure });
   } catch (error) {
     console.log(error);
@@ -116,29 +116,28 @@ export const getEditForm = async (req, res) => {
   }
 };
 
-
-export const createFigure = async(req, res) => {
+export const createFigure = async (req, res) => {
   try {
-   console.log(req.body);
-   return res.redirect("/admin/figures/new")
+    console.log(req.body);
+    return res.redirect("/admin/figures/new");
   } catch (error) {
-    console.log(error)
-    res.redirect("/admin/figures/new")
+    console.log(error);
+    res.redirect("/admin/figures/new");
   }
-}
+};
 
 export const searchFigure = async (req, res) => {
-try {
+  try {
     const name = req.query.search;
-  const figures = await Figure.findAll({
-    where: {
-      full_name: name,
-    },
-  attributes: ['id', 'profile_photo', 'full_name']
-  });
-  res.render("figures/index", { figures, hasMore:'', currentPage:1, });
-} catch (error) {
-  // console.log(error);
-  res.redirect("/admin/figures");
-}
+    const figures = await Figure.findAll({
+      where: {
+        full_name: name,
+      },
+      attributes: ["id", "profile_photo", "full_name"],
+    });
+    res.render("figures/index", { figures, hasMore: "", currentPage: 1 });
+  } catch (error) {
+    // console.log(error);
+    res.redirect("/admin/figures");
+  }
 };

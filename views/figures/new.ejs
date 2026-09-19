@@ -31,18 +31,19 @@
               class="input-label"
               >Father</label
             >
-            <div class="flex gap-2">
+            <div class="flex gap-2 relative">
               <input
                 type="search"
                 id="father"
                 name="father"
+                
                 placeholder="Search father..."
-                class="input-style"
+                class="input-style z-99 pointer-events-none"
               />
               <button
                 type="button"
-                class="btn-primary"
-              >
+                <button class="absolute -left-0.5 px-1.5 py-2.5 bg-linear-to-r text-sm  from-cyan-500 to-blue-500 rounded-l-lg text-white hover:underline cursor-pointer z-9">
+              
                 Search
               </button>
             </div>
@@ -541,6 +542,7 @@
 
       <!-- Form Actions -->
       <div
+    
         class="flex items-center justify-end space-x-4 pt-4 border-t border-gray-200 dark:border-gray-700"
       >
         <button
