@@ -18,6 +18,7 @@ import figureRoutes from "./routes/figureRoutes.js";
 import i18next from "./config/i18n.js";
 import middleware from "i18next-http-middleware";
 
+
 const app = express();
 const PORT = process.env.PORT;
 
@@ -70,6 +71,8 @@ app.use((req, res, next) => {
   res.locals.cloudFlare_site_key = process.env.CLOUDFLARE_SITE_KEY;
   res.locals.ADMIN_EMAIL = process.env.ADMIN_EMAIL;
   res.locals.t = req.t; // for translation
+ 
+
   next();
 });
 
@@ -93,6 +96,7 @@ app.get("/test-lang", (req, res) => {
     detectedLang: req.language,
     sheikh: req.t("sheikh"),
     bin: req.t("bin"),
+  
   });
 });
 

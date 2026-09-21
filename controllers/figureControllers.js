@@ -1,10 +1,21 @@
+
 import Figure from "../models/Figure.js";
 import Photo from "../models/Photo.js";
 import Post from "../models/Post.js";
 import { Op } from "sequelize";
 
-export const getNewForm = (req, res) => {
-  res.render("figures/new");
+
+export const getNewForm = async(req, res) => {
+  try {
+    const figures = await  Figure.findAll({
+      attributes: ['id','full_name','profile_photo']
+    })
+     res.render("figures/new", {figures});
+  } catch (error) {
+    req.flash("errMsg", error.message);
+    res.redirect("/admin/figures")
+  }
+ 
 };
 
 export const getFigures = async (req, res) => {
@@ -107,7 +118,12 @@ export const getEditForm = async (req, res) => {
       req.flash("errMsg", "Figure not found.");
       return res.redirect("/admin/figures");
     }
-    console.log(figure);
+    // const formattedFigure = {
+    //   ...figure.toJSON(),
+    //   dobEnglishFormatted: figure.dobEnglish ? moment(figure.dobEnglish).format('YYYY-MM-DD') : '',
+    //   dobHijiriFormatted: figure.dobHijiri ? moment(figure.dobHijiri.format).format('iYYYY-iMM-iDD') : (figure.dobHijiri || '')
+    // }
+    console.log(figure)
     res.render("figures/edit", { figure });
   } catch (error) {
     console.log(error);

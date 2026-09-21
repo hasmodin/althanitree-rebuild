@@ -1,4 +1,7 @@
+
+
 <%- layout("layouts/admin-boiler") %>
+
 <!-- Load your external JS file -->
       <script src="/js/convertDate.js"></script>
 <section
@@ -38,14 +41,14 @@
                 id="father"
                 name="father"
                 placeholder="Search father..."
-                class="input-style z-99 pointer-events-none"
+                class="input-style"
                 value="<%= figure.father ? figure.father : ' ' %>"
               />
               <button
+                id="figure-search-btn"
                 type="button"
-                class="absolute -left-0.5 px-1.5 py-2.5  bg-linear-to-r text-sm  from-cyan-500 to-blue-500 rounded-l-lg text-white hover:underline cursor-pointer">
-              
-                Search
+                class="absolute  -left-0.5 px-2.5 py-2.5  bg-linear-to-r text-sm  from-cyan-500 to-blue-500 rounded-l-lg text-white hover:underline cursor-pointer">   
+                <i class="fa-solid fa-magnifying-glass"></i>
               </button>
             </div>
           </div>
@@ -197,7 +200,8 @@
                 type="checkbox"
                 id="birth_date_confirm"
                 name="birth_date_confirm"
-                value="<%= figure.birth_date_confirm ? 'CHECKED' : ' ' %>"
+                value="1"
+                <%= (figure && figure.birth_date_confirm == 1) ? 'checked' : '' %>
                 class="input-style"
               />
               <label
@@ -218,8 +222,10 @@
                 type="date"
                 id="dobEnglish"
                 name="dobEnglish"
+                value="<%= (figure && figure.dobEnglish) ? new Date(figure.dobEnglish).toISOString().split('T')[0] : '' %>"
                 oninput="convertGregorianToHijiri(this.value, 'dobHijiri')"
                 class="input-style"
+                
               />
             </div>
             <div>
@@ -235,6 +241,15 @@
                 placeholder="DD-MM-YYYY"
                 dir="auto"
                 class="input-style"
+                value="<%= (figure && figure.dobHijiri) ? (
+    (() => {
+      const d = new Date(figure.dobHijiri);
+      const day = String(d.getDate()).padStart(2, '0');
+      const month = String(d.getMonth() + 1).padStart(2, '0');
+      const year = String(d.getFullYear()).padStart(4, '0');
+      return `${day}/${month}/${year}`;
+    })()
+  ) : '' %>"
               />
             </div>
           </div>
@@ -242,7 +257,7 @@
 
         <!-- Date of Death (Alpine State Container) -->
         <div
-          x-data="{ isDead: false }"
+          x-data="{ isDead: <%= (figure && figure.dead) ? 'true' : 'false' %>}"
           class="bg-gray-50 dark:bg-gray-700/40 p-5 rounded-xl border border-gray-200 dark:border-gray-700 space-y-4"
         >
           <div
@@ -294,6 +309,7 @@
                 id="dodEnglish"
                 name="dodEnglish"
                 oninput="convertGregorianToHijiri(this.value, 'dodHijiri')"
+                value="<%= (figure && figure.dodEnglish) ? new Date(figure.dodEnglish).toISOString().split('T')[0] : ' ' %>"
                 class="input-style"
               />
             </div>
@@ -308,7 +324,15 @@
                 id="dodHijiri"
                 name="dodHijiri"
                 placeholder="DD-MM-YYYY"
-                
+                value="<%= (figure && figure.dodHijiri) ? (
+    (() => {
+      const d = new Date(figure.dodHijiri);
+      const day = String(d.getDate()).padStart(2, '0');
+      const month = String(d.getMonth() + 1).padStart(2, '0');
+      const year = String(d.getFullYear()).padStart(4, '0');
+      return `${day}/${month}/${year}`;
+    })()
+  ) : '' %>"
                 dir="auto"
                 class="input-style"
               />
@@ -326,6 +350,7 @@
                 id="death_cause"
                 name="death_cause"
                 placeholder="e.g. Natural "
+                value="<%= figure && figure.death_cause ? figure.death_cause : ' ' %>"
                 class="input-style"
               />
             </div>
@@ -337,7 +362,7 @@
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
         <!-- State of Ruler (Alpine State Container) -->
         <div
-          x-data="{ isRuler: false }"
+          x-data="{ isRuler: <%= figure && figure.ruler ? 'true' : 'false' %>}"
           class="bg-gray-50 dark:bg-gray-700/40 p-5 rounded-xl border border-gray-200 dark:border-gray-700 space-y-4"
         >
           <div
@@ -385,21 +410,31 @@
               <div class="space-y-2">
                 <input
                   type="date"
-                  id="ruleFromEnglish"
-                  name="ruleFromEnglish"
-                  oninput="convertGregorianToHijiri(this.value, 'ruleFromHijiri')"
+                  id="rulerFromEnglish"
+                  name="rulerFromEnglish"
+                  oninput="convertGregorianToHijiri(this.value, 'rulerFrom')"
                   class="input-style"
+                  value="<%= (figure && figure.rulerFromEnglish) ? new Date(figure.rulerFromEnglish).toISOString().split('T')[0] : '' %>"
                 />
                   <label class="block text-xs text-gray-500 dark:text-gray-400 mb-1"
                 >Rule From (Hijiri)</label
               >
                 <input
                   type="text"
-                  id="ruleFromHijiri"
-                  name="ruleFromHijiri"
-                   placeholder="DD-MM-YYYY"
+                  id="rulerFrom"
+                  name="rulerFrom"
+                  placeholder="DD-MM-YYYY"
                   dir="auto"
                   class="input-style"
+                  value="<%= (figure && figure.rulerFrom) ? (
+    (() => {
+      const d = new Date(figure.rulerFrom);
+      const day = String(d.getDate()).padStart(2, '0');
+      const month = String(d.getMonth() + 1).padStart(2, '0');
+      const year = String(d.getFullYear()).padStart(4, '0');
+      return `${day}/${month}/${year}`;
+    })()
+  ) : '' %>"
                 />
               </div>
             </div>
@@ -410,20 +445,30 @@
               <div class="space-y-2">
                 <input
                   type="date"
-                  id="ruleToEnglish"
-                  name="ruleToEnglish"
-                  oninput="convertGregorianToHijiri(this.value, 'ruleToHijiri')"
+                  id="rulerToEnglish"
+                  name="rulerToEnglish"
+                  oninput="convertGregorianToHijiri(this.value, 'rulerTo')"
                   class="input-style"
+                  value="<%= (figure && figure.rulerToEnglish) ? figure.rulerToEnglish.toISOString().split('T')[0] : '' %>"
                 />
                 <label class="block text-xs text-gray-500 dark:text-gray-400 mb-1"
                 >Rule To (Hijiri)</label
               >
                 <input
                   type="text"
-                  id="ruleToHijiri"
-                  name="ruleToHijiri"
+                  id="rulerTo"
+                  name="rulerTo"
                   placeholder="DD-MM-YYYY"
                   dir="auto"
+                  value=" <%= (figure && figure.rulerTo) ? (
+    (() => {
+      const d = new Date(figure.rulerTo);
+      const day = String(d.getDate()).padStart(2, '0');
+      const month = String(d.getMonth() + 1).padStart(2, '0');
+      const year = String(d.getFullYear()).padStart(4, '0');
+      return `${day}/${month}/${year}`;
+    })()
+  ) : '' %>"
                   class="input-style"
                 />
               </div>
@@ -433,7 +478,7 @@
 
         <!-- Crown Prince (Alpine State Container) -->
         <div
-          x-data="{ isCrownPrince: false }"
+          x-data="{ isCrownPrince: <%= (figure && figure.heirApparent == 1) ? 'true' : 'false'  %>}"
           class="bg-gray-50 dark:bg-gray-700/40 p-5 rounded-xl border border-gray-200 dark:border-gray-700 space-y-4"
         >
           <div
@@ -483,19 +528,29 @@
                   type="date"
                   id="heirFromEnglish"
                   name="heirFromEnglish"
-                  oninput="convertGregorianToHijiri(this.value,'heirFromHijiri' )"
+                  oninput="convertGregorianToHijiri(this.value,'heirFrom' )"
                   class="input-style"
+                  value="<%= (figure && figure.heirFromEnglish) ? new Date(figure.heirFromEnglish).toISOString().split('T')[0] : '' %>"
                 />
                  <label class="block text-xs text-gray-500 dark:text-gray-400 mb-1"
                 >Tenure From (Hijri)</label
               >
                 <input
                   type="text"
-                  id="heirFromHijiri"
-                  name="heirFromHijiri"
+                  id="heirFrom"
+                  name="heirFrom"
                   dir="auto"
                   placeholder="DD-MM-YYYY"
                   class="input-style"
+                  value="<%= (figure && figure.heirFrom) ? (
+    (() => {
+      const d = new Date(figure.heirFrom);
+      const day = String(d.getDate()).padStart(2, '0');
+      const month = String(d.getMonth() + 1).padStart(2, '0');
+      const year = String(d.getFullYear()).padStart(4, '0');
+      return `${day}/${month}/${year}`;
+    })()
+  ) : '' %>"
                 />
               </div>
             </div>
@@ -508,19 +563,29 @@
                   type="date"
                   id="heirToEnglish"
                   name="heirToEnglish"
-                  oninput="convertGregorianToHijiri(this.value, 'heirToHijiri')"
+                  oninput="convertGregorianToHijiri(this.value, 'heirTo')"
                   class="input-style"
+                  value="<%= (figure && figure.heirToEnglish) ? new Date(figure.heirToEnglish).toISOString().split('T')[0] : '' %>"
                 />
                  <label class="block text-xs text-gray-500 dark:text-gray-400 mb-1"
                 >Tenure To (Hijiri)</label
               >
                 <input
                   type="text"
-                  id="heirToHijiri"
-                  name="heirToHijiri"
+                  id="heirTo"
+                  name="heirTo"
                   dir="auto"
                   placeholder="DD-MM-YYYY"
                   class="input-style"
+                  value="<%= (figure && figure.heirTo) ? (
+    (() => {
+      const d = new Date(figure.heirTo);
+      const day = String(d.getDate()).padStart(2, '0');
+      const month = String(d.getMonth() + 1).padStart(2, '0');
+      const year = String(d.getFullYear()).padStart(4, '0');
+      return `${day}/${month}/${year}`;
+    })()
+  ) : '' %>"
                 />
               </div>
             </div>
@@ -537,21 +602,19 @@
           >Biography</label
         >
 
-        <!-- Quill Editor Container -->
-        <div
-        
-          class="bg-white dark:bg-gray-800 text-gray-900 dark:text-white rounded-lg border border-gray-300 dark:border-gray-600 overflow-hidden"
-        >
-          <div id="editor-container" class="min-h-48 dir="rtl"></div>
-        </div>
+<!-- Quill Editor Container -->
+<div class="bg-white dark:bg-gray-800 text-gray-900 dark:text-white rounded-lg border border-gray-300 dark:border-gray-600 overflow-hidden">
+  <!-- Added dir="rtl" and ql-rtl-editor class -->
+  <div id="editor-container" dir="rtl" class="min-h-80 text-right ql-rtl-editor"></div>
+</div>
 
-        <!-- Hidden Textarea to capture HTML payload for backend POST request -->
-        <textarea id="biography" name="biography" class="hidden"></textarea>
-      </div>
+<!-- Hidden Textarea to capture HTML payload for backend POST request -->
+<textarea id="biography" name="biography" class="hidden"><%- figure && figure.profile ? figure.profile : '' %></textarea>
 
       <!-- Form Actions -->
       <div
         class="flex items-center justify-end space-x-4 pt-4 border-t border-gray-200 dark:border-gray-700"
+        dir="auto"
       >
         <button
           type="reset"
@@ -570,33 +633,3 @@
   </div>
 </section>
 
-<script>
-  document.addEventListener("DOMContentLoaded", function () {
-    // 1. Initialize Quill Editor
-    const quill = new Quill("#editor-container", {
-      theme: "snow",
-      placeholder: "Write figure biography here...",
-      modules: {
-        toolbar: [
-          [{ header: [1, 2, 3, false] }],
-          ["bold", "italic", "underline", "strike"],
-          [{ list: "ordered" }, { list: "bullet" }],
-          [{ align: [] }],
-          [{ 'direction': 'rtl' }],
-          ["link", "clean"],
-        ],
-
-      },
-      
-    });
-    // 2. Sync Quill content to hidden textarea on form submit
-    const form = document.querySelector("form");
-    const hiddenTextArea = document.getElementById("biography");
-
-    form.addEventListener("submit", function () {
-      // Passes full HTML output toreq.body.biography
-      hiddenTextArea.value = quill.root.innerHTML;
-    });
-   
-  });
-</script>

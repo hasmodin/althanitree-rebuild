@@ -14,7 +14,7 @@
 }
 
 .input-style {
-  @apply w-full px-4 py-2 border border-gray-300 rounded-lg  focus:ring-blue-500 focus:border-blue-500 outline-none transition-colors text-sm text-gray-800 placeholder-gray-400 resize-none dark:text-white;
+  @apply dark:placeholder:text-white w-full px-4 py-2 border border-gray-300 rounded-lg  focus:ring-blue-500 focus:border-blue-500 outline-none transition-colors text-sm text-gray-800 placeholder-gray-400 resize-none dark:text-white;
 }
 
 .btn-primary {
@@ -24,21 +24,66 @@
   @apply px-5 py-2.5 text-sm font-medium text-gray-700 dark:text-gray-300 bg-gray-100 dark:bg-gray-700 hover:bg-gray-200 dark:hover:bg-gray-600 rounded-lg transition-colors;
 }
 
+
+
+
+  [x-cloak] { 
+    display: none !important; 
+  }
+
+
+/* quill text editor styling */
+/* Dark Mode Overrides for Quill Toolbar Icons and Controls */
 .dark .ql-toolbar {
-  background-color: #374151;
-  border-color: #4b5563 !important;
+  background-color: #1f2937; /* Tailwind gray-800 */
+  border-color: #374151 !important; /* Tailwind gray-700 */
+}
+
+/* Make stroke-based icons (bold, italic, lists, etc.) white */
+.dark .ql-toolbar .ql-stroke {
+  stroke: #ffffff !important;
+}
+
+/* Make fill-based icons (alignments, blocks, etc.) white */
+.dark .ql-toolbar .ql-fill {
+  fill: #ffffff !important;
+}
+
+/* Toolbar text labels, dropdown pickers, and color labels */
+.dark .ql-toolbar .ql-picker,
+.dark .ql-toolbar .ql-picker-label,
+.dark .ql-toolbar button {
   color: #ffffff !important;
 }
-.dark .ql-container {
-  border-color: #4b5563 !important;
+
+/* Dropdown menu background & text in dark mode */
+.dark .ql-toolbar .ql-picker-options {
+  background-color: #1f2937 !important;
   color: #ffffff !important;
+  border-color: #374151 !important;
 }
-.dark .ql-stroke {
-  stroke: #e5e7eb !important;
+
+/* Active / hovered state highlights */
+.dark .ql-toolbar button:hover .ql-stroke,
+.dark .ql-toolbar button.ql-active .ql-stroke {
+  stroke: #f59e0b !important; /* Amber highlight for active tools */
 }
-.dark .ql-fill {
-  fill: #e5e7eb !important;
+
+/* Quill Editor Content Container in Dark Mode */
+.dark .ql-container.ql-snow {
+  border-color: #374151 !important;
+  color: #ffffff;
 }
-.dark .ql-picker {
-  color: #e5e7eb !important;
+
+/* Force RTL alignment and right-side cursor on Quill editor */
+#editor-container .ql-editor {
+  direction: rtl !important;
+  text-align: right !important;
+}
+
+/* Ensure placeholder text also aligns to the right */
+#editor-container .ql-editor.ql-blank::before {
+  right: 15px !important;
+  left: auto !important;
+  text-align: right !important;
 }

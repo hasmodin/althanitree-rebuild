@@ -1,3 +1,4 @@
+
 function convertGregorianToHijiri(gregorianDateStr, targetHijiriInputId) {
   const hijiriInput = document.getElementById(targetHijiriInputId);
   if (!hijiriInput) return;
@@ -16,3 +17,4 @@ function convertGregorianToHijiri(gregorianDateStr, targetHijiriInputId) {
     console.error('Error converting date to Hijri:', error);
   }
 }
+

@@ -1,0 +1,34 @@
+<!-- views/includes/figureItem.ejs -->
+<div class="grid grid-cols-1 gap-3 w-full">
+  <% if (typeof figures !== 'undefined' && figures && figures.length > 0) { %>
+    <% figures.forEach(function(figure) { %>
+      <div 
+        x-show="searchTerm === '' || '<%= figure.full_name %>'.toLowerCase().includes(searchTerm.toLowerCase())"
+        @click="
+          selectedFatherName = '<%= figure.full_name %>';
+          selectedFatherId = '<%= figure.id %>';
+          
+          showSearch = false;
+          searchTerm = '';
+        "
+        class="flex items-center gap-3 p-3 bg-gray-50 dark:bg-gray-700/50 hover:bg-cyan-50 dark:hover:bg-cyan-950/30 hover:border-cyan-400 rounded-lg border border-gray-200 dark:border-gray-600 transition-all cursor-pointer group"
+      >
+        <img 
+          src="<%= figure.profile_photo %>" 
+          alt="<%= figure.full_name %>" 
+          class="w-10 h-10 object-cover rounded-lg border border-gray-300 dark:border-gray-500 shrink-0"
+        />
+        <div class="min-w-0 flex-1">
+          <h4 class="text-sm font-semibold text-gray-900 dark:text-white group-hover:text-cyan-600 dark:group-hover:text-cyan-400 truncate">
+            <%= figure.full_name %>
+          </h4>
+        </div>
+        <i class="fa-solid fa-chevron-right text-xs text-gray-400 group-hover:text-cyan-500 opacity-0 group-hover:opacity-100 transition-opacity"></i>
+      </div>
+    <% }); %>
+  <% } else { %>
+    <div class="col-span-full py-8 text-center text-sm text-gray-500 dark:text-gray-400">
+      No figures found.
+    </div>
+  <% } %>
+</div>

@@ -10,6 +10,10 @@ import {
   createFigure
 } from "../controllers/figureControllers.js";
 
+
+
+
+
 // for client page
 router.get("/:id", showFigure);
 
