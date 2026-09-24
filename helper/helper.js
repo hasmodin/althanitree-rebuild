@@ -27,3 +27,17 @@ export const deleteFromGoogle = async(filename) =>{
   if(!filename) return;
   return bucket.file(filename).delete();
 }
+
+
+// Hijiri date formatter helper function
+export const formatHijiriDate = (hijiriDate) => {
+  if(!hijiriDate || typeof hijiriDate !== 'string') return null;
+    const parts = hijiriDate.trim().split('/');
+    if(parts.length === 3) {
+        const [day, month, year] = parts;
+        const formattedDay = day.padStart(2, 0);
+        const formattedMonth = month.padStart(2, 0);
+        return `${year}-${formattedMonth}-${formattedDay}`;
+    }
+    return hijiriDate;
+}

@@ -6,21 +6,19 @@
     
     <!-- Form Title -->
     <h1 class="text-lg sm:text-2xl font-bold text-gray-900 mb-6 text-center dark:text-white ">
-      Thank you for giving your feedback.
+      <%= t('Our outmost gratitude for taking time on giving us your feed back on the website.') %>
     </h1>
 
     <form dir="rtl" action="/feedbacks" method="POST" class="space-y-5">
 
       <!-- Name Field -->
       <div>
-        <label for="name" class="input-label">
-          Name
-        </label>
+       
         <input 
           type="text" 
           id="name" 
           name="name" 
-          placeholder="Your name" 
+          placeholder="<%= t('Name') %>" 
           required
           class="input-style"
         >
@@ -30,14 +28,12 @@
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <!-- Email Field -->
         <div>
-          <label for="email" class="input-label">
-            Email
-          </label>
+        
           <input 
             type="email" 
             id="email" 
             name="email" 
-            placeholder="Your email" 
+            placeholder="<%= t('Email') %>" 
             required
             class="input-style"
           >
@@ -45,14 +41,12 @@
 
         <!-- Country Field -->
         <div>
-          <label for="country" class="input-label">
-            Country
-          </label>
+         
           <input 
             type="text" 
             id="country" 
             name="country" 
-            placeholder="Your country name" 
+            placeholder="<%= t('Country') %>" 
             required
             class="input-style"
           >
@@ -61,14 +55,11 @@
 
       <!-- Message Field -->
       <div>
-        <label for="message" class="input-label">
-          Your Message
-        </label>
         <textarea 
           name="message" 
           id="message" 
           rows="5"
-          placeholder="Type your message here..."
+          placeholder="<%= t('Write a review') %>"
           required
           class="input-style"
         ></textarea>
@@ -90,14 +81,15 @@
         <a 
           href="/" 
           class="btn-secondary"
+        
         >
-          Cancel
+          <%= t('Cancel') %>
         </a>
         <button 
           type="submit" 
           class="btn-primary"
         >
-          Send Feedback
+          <%= t('Send') %>
         </button>
       </div>
 
@@ -105,12 +97,12 @@
   </div>
 </section>
 
-<section  id="done-feedbacks" class="bg-secondary px-3 sm:px-6 lg:px-8 pb-12 overflow-hidden">
+<section  id="done-feedbacks" class="bg-secondary px-3 sm:px-6 lg:px-8 pb-12 overflow-hidden" dir="rtl">
   <div class="max-w-7xl mx-auto dark:bg-gray-800 rounded-xl bg-white border-gray-100 shadow-2xl">
     <div class="flex flex-col gap-6 p-4 sm:p-8 rounded-2xl">
-      <h1 class="text-lg sm:text-2xl font-bold dark:text-white text-center">
+      <!-- <h1 class="text-lg sm:text-2xl font-bold dark:text-white text-center">
         The complete messages from users.
-      </h1>
+      </h1> -->
       <% for(feedback of feedbacks) { %> 
         <div  class="flex  flex-col gap-3 border border-gray-300 sm:border-gray-400 p-4 sm:p-6 rounded-2xl overflow-hidden">
           <h1 class="text-lg font-semibold sm:font-bold sm:text-xl dark:text-white">

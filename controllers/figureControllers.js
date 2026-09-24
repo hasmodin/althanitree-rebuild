@@ -18,6 +18,35 @@ export const getNewForm = async(req, res) => {
  
 };
 
+export const createFigure = async (req, res) => {    
+  try {
+    const {father_fullName} = req.body;
+    let fid = null
+    if(father_fullName) {
+      const father = await Figure.findOne({where: {full_name : father_fullName}});
+      if(father){
+        fid = father.id
+      }
+    }
+   const figure =  await Figure.create({
+      ...req.body,
+      fid: fid ? fid : null ,
+      birth_date_confirm: req.body.birth_date_confirm === "on" ? 1 : 0,
+      death_date_confirm: req.body.death_date_confirm === "on" ? 1 : 0,
+      ruler:  req.body.ruler === "on" ? 1 : 0,
+      heirApparent: req.body.heirApparent == "on" ? 1: 0,
+      dead: req.body.death_date_confirm === "on" ? true : false
+    });
+    console.log(figure)
+    req.flash("successMsg", ("Figure created successfully!"));
+    return res.redirect("/admin/figures");
+  } catch (error) {
+    console.log(error);
+    req.flash("errMsg", error.message)
+    res.redirect("/admin/figures/new");
+  }
+};
+
 export const getFigures = async (req, res) => {
   try {
     const page = parseInt(req.query.page, 10) || 1;
@@ -42,6 +71,9 @@ export const getFigures = async (req, res) => {
     res.redirect("/admin/figures");
   }
 };
+
+
+
 
 export const showFigure = async (req, res) => {
   //   console.log("---> ROUTE HITS <---");
@@ -104,7 +136,7 @@ export const showFigure = async (req, res) => {
       hideFamily: false,
     });
   } catch (error) {
-    console.log(error);
+    // console.log(error);
     req.flash("errMsg", error.message);
     res.redirect(`/${req.params.id}`);
   }
@@ -113,18 +145,17 @@ export const showFigure = async (req, res) => {
 export const getEditForm = async (req, res) => {
   console.log("--->HITS ROUTE<---");
   try {
-    const figure = await Figure.findByPk(req.params.id);
+    const figure = await Figure.findByPk(req.params.id, {
+      include: [ {model: Figure, as:'father'}]
+    });
     if (!figure) {
       req.flash("errMsg", "Figure not found.");
       return res.redirect("/admin/figures");
     }
-    // const formattedFigure = {
-    //   ...figure.toJSON(),
-    //   dobEnglishFormatted: figure.dobEnglish ? moment(figure.dobEnglish).format('YYYY-MM-DD') : '',
-    //   dobHijiriFormatted: figure.dobHijiri ? moment(figure.dobHijiri.format).format('iYYYY-iMM-iDD') : (figure.dobHijiri || '')
-    // }
-    console.log(figure)
-    res.render("figures/edit", { figure });
+
+    // const dobHijiriFormatted = figure.dodEnglish ? moment(figure.dobEnglish).format('iYYYYY-iMM-iDD') : "";
+    // console.log(figure)
+    res.render("figures/edit", { figure , });
   } catch (error) {
     console.log(error);
     req.flash("errMsg", error.message);
@@ -132,15 +163,49 @@ export const getEditForm = async (req, res) => {
   }
 };
 
-export const createFigure = async (req, res) => {
+export const updateFigure = async(req, res) => {
   try {
-    console.log(req.body);
-    return res.redirect("/admin/figures/new");
+    const figure = await Figure.findByPk(req.params.id);
+    if(!figure){
+      req.flash("errMsg", "Figure not found.");
+      return res.redirect("/admin/figures")
+    }
+
+   figure.set({
+    ...req.body,
+      
+      birth_date_confirm: req.body.birth_date_confirm  === "on" ? 1 : 0,
+      death_date_confirm: req.body.death_date_confirm === "on" ? 1 : 0,
+      ruler:  req.body.ruler === "on" ? 1 : 0,
+      heirApparent: req.body.heirApparent == "on" ? 1: 0,
+      dead: req.body.death_date_confirm === "on" ? true : false
+  });
+   const updatedFigure = await figure.save();
+   console.log(updatedFigure)
+   req.flash("successMsg", "Figure updated successfully!");
+   return res.redirect("/admin/figures")
   } catch (error) {
-    console.log(error);
-    res.redirect("/admin/figures/new");
+    console.log(error)
+    req.flash("errMsg", error.message);
+    res.redirect(`/admin/figures/${req.params.id}/edit`)
   }
-};
+}
+
+export const deleteFigure = async(req, res) => {
+  try {
+    const figure = await Figure.findByPk(req.params.id);
+    if(!figure){
+      req.flash("errMsg", "Figure not found.");
+      return res.redirect("/admin/figures")
+    }
+   await figure.destroy();
+   req.flash("successMsg", "Figure deleted SuccessFully!");
+   res.redirect("/admin/figures")
+  } catch (error) {
+      req.flash("errMsg", error.message);
+      res.redirect("/admin/figures")
+  }
+}
 
 export const searchFigure = async (req, res) => {
   try {

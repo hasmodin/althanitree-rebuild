@@ -3,20 +3,22 @@ import middleware from "i18next-http-middleware";
 import Backend from "i18next-fs-backend";
 import path from "path";
 
-i18next
+await i18next
   .use(Backend)
   .use(middleware.LanguageDetector)
   .init({
-    fallbackLng: "en",
+    fallbackLng: "ar", // Set Arabic as default fallback if desired
     preload: ["en", "ar"],
     backend: {
-      loadPath: path.join(process.cwd(), "locals/{{lng}}/translation.json"),
+      
+      loadPath: path.join(process.cwd(), "locales/{{lng}}/translation.json"),
     },
     detection: {
       order: ["querystring", "cookie", "header"],
-      lookupQuerystring: "lang",
-      lookupCookie: "lang",
+      lookupQuerystring: "lang", // URL switch format: ?lang=ar or ?lang=en
+      lookupCookie: "lang",      // Cookie name stored in client browser
       caches: ["cookie"],
+      cookieMinutes: 10080,      // Persists language selection for 7 days
     },
   });
 

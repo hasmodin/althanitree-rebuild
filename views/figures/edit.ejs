@@ -16,7 +16,7 @@
   </div>
 
   <div class="p-6 sm:p-8">
-    <form action="/admin/figures" method="POST" class="space-y-8" dir="rtl">
+    <form action="/admin/figures/<%= figure.id %>?_method=PUT" method="POST" class="space-y-8" dir="rtl">
       <!-- SECTION 1: Family & Relations -->
       <div
         class="bg-gray-50 dark:bg-gray-700/40 p-5 rounded-xl border border-gray-200 dark:border-gray-700"
@@ -42,7 +42,7 @@
                 name="father"
                 placeholder="Search father..."
                 class="input-style"
-                value="<%= figure.father ? figure.father : ' ' %>"
+                value="<%= figure.father ? figure.father.full_name : ' ' %>"
               />
               <button
                 id="figure-search-btn"
@@ -126,7 +126,7 @@
               id="first-name"
               name="first_name"
               placeholder="First name"
-              value="<%= figure.first_name %>"
+              value="<%= figure && figure.first_name ? figure.first_name : ''  %>"
               class="input-style"
             />
           </div>
@@ -200,13 +200,13 @@
                 type="checkbox"
                 id="birth_date_confirm"
                 name="birth_date_confirm"
-                value="1"
+                
                 <%= (figure && figure.birth_date_confirm == 1) ? 'checked' : '' %>
                 class="input-style"
               />
               <label
                 for="birth_date_confirm"
-               class="input-label" 
+                class="input-label" 
                 >Confirmed</label
               >
             </div>
@@ -241,15 +241,7 @@
                 placeholder="DD-MM-YYYY"
                 dir="auto"
                 class="input-style"
-                value="<%= (figure && figure.dobHijiri) ? (
-    (() => {
-      const d = new Date(figure.dobHijiri);
-      const day = String(d.getDate()).padStart(2, '0');
-      const month = String(d.getMonth() + 1).padStart(2, '0');
-      const year = String(d.getFullYear()).padStart(4, '0');
-      return `${day}/${month}/${year}`;
-    })()
-  ) : '' %>"
+                value="<%= (figure && figure.dobHijiri) ? new Date(figure.dobHijiri).toISOString().split('T')[0] : '' %>"
               />
             </div>
           </div>
@@ -324,15 +316,7 @@
                 id="dodHijiri"
                 name="dodHijiri"
                 placeholder="DD-MM-YYYY"
-                value="<%= (figure && figure.dodHijiri) ? (
-    (() => {
-      const d = new Date(figure.dodHijiri);
-      const day = String(d.getDate()).padStart(2, '0');
-      const month = String(d.getMonth() + 1).padStart(2, '0');
-      const year = String(d.getFullYear()).padStart(4, '0');
-      return `${day}/${month}/${year}`;
-    })()
-  ) : '' %>"
+                value="<%= (figure && figure.dodHijiri) ? new Date(figure.dodHijiri).toISOString().split('T')[0] : '' %>"
                 dir="auto"
                 class="input-style"
               />
@@ -405,7 +389,7 @@
           >
             <div>
               <label class="block text-xs text-gray-500 dark:text-gray-400 mb-1"
-                >Rule From (Eng)</label
+                >Ruler From (Eng)</label
               >
               <div class="space-y-2">
                 <input
@@ -417,7 +401,7 @@
                   value="<%= (figure && figure.rulerFromEnglish) ? new Date(figure.rulerFromEnglish).toISOString().split('T')[0] : '' %>"
                 />
                   <label class="block text-xs text-gray-500 dark:text-gray-400 mb-1"
-                >Rule From (Hijiri)</label
+                >Ruler from (Hijiri)</label
               >
                 <input
                   type="text"
@@ -426,21 +410,13 @@
                   placeholder="DD-MM-YYYY"
                   dir="auto"
                   class="input-style"
-                  value="<%= (figure && figure.rulerFrom) ? (
-    (() => {
-      const d = new Date(figure.rulerFrom);
-      const day = String(d.getDate()).padStart(2, '0');
-      const month = String(d.getMonth() + 1).padStart(2, '0');
-      const year = String(d.getFullYear()).padStart(4, '0');
-      return `${day}/${month}/${year}`;
-    })()
-  ) : '' %>"
+                  value="<%= (figure &&  figure.rulerFrom) ? new Date(figure.rulerFrom).toISOString().split('T')[0] : '' %>"
                 />
               </div>
             </div>
             <div>
               <label class="block text-xs text-gray-500 dark:text-gray-400 mb-1"
-                >Rule To (Eng)</label
+                >Ruler To (Eng)</label
               >
               <div class="space-y-2">
                 <input
@@ -449,26 +425,19 @@
                   name="rulerToEnglish"
                   oninput="convertGregorianToHijiri(this.value, 'rulerTo')"
                   class="input-style"
-                  value="<%= (figure && figure.rulerToEnglish) ? figure.rulerToEnglish.toISOString().split('T')[0] : '' %>"
+                  value="<%= (figure && figure.rulerToEnglish) ? new Date(figure.rulerToEnglish).toISOString().split('T')[0] : '' %>"
                 />
                 <label class="block text-xs text-gray-500 dark:text-gray-400 mb-1"
-                >Rule To (Hijiri)</label
+                >Ruler To (Hijiri)</label
               >
                 <input
                   type="text"
                   id="rulerTo"
                   name="rulerTo"
                   placeholder="DD-MM-YYYY"
+                
                   dir="auto"
-                  value=" <%= (figure && figure.rulerTo) ? (
-    (() => {
-      const d = new Date(figure.rulerTo);
-      const day = String(d.getDate()).padStart(2, '0');
-      const month = String(d.getMonth() + 1).padStart(2, '0');
-      const year = String(d.getFullYear()).padStart(4, '0');
-      return `${day}/${month}/${year}`;
-    })()
-  ) : '' %>"
+                  value="<%= (figure &&  figure.rulerTo) ? new Date(figure.rulerTo).toISOString().split('T')[0] : '' %>"
                   class="input-style"
                 />
               </div>
@@ -542,15 +511,7 @@
                   dir="auto"
                   placeholder="DD-MM-YYYY"
                   class="input-style"
-                  value="<%= (figure && figure.heirFrom) ? (
-    (() => {
-      const d = new Date(figure.heirFrom);
-      const day = String(d.getDate()).padStart(2, '0');
-      const month = String(d.getMonth() + 1).padStart(2, '0');
-      const year = String(d.getFullYear()).padStart(4, '0');
-      return `${day}/${month}/${year}`;
-    })()
-  ) : '' %>"
+                  value="<%= (figure &&  figure.heirFrom) ? new Date(figure.heirFrom).toISOString().split('T')[0] : '' %>"
                 />
               </div>
             </div>
@@ -577,15 +538,7 @@
                   dir="auto"
                   placeholder="DD-MM-YYYY"
                   class="input-style"
-                  value="<%= (figure && figure.heirTo) ? (
-    (() => {
-      const d = new Date(figure.heirTo);
-      const day = String(d.getDate()).padStart(2, '0');
-      const month = String(d.getMonth() + 1).padStart(2, '0');
-      const year = String(d.getFullYear()).padStart(4, '0');
-      return `${day}/${month}/${year}`;
-    })()
-  ) : '' %>"
+                  value="<%=( figure &&  figure.heirTo) ? new Date(figure.heirTo).toISOString().split('T')[0] : '' %>"
                 />
               </div>
             </div>
@@ -609,8 +562,8 @@
 </div>
 
 <!-- Hidden Textarea to capture HTML payload for backend POST request -->
-<textarea id="biography" name="biography" class="hidden"><%- figure && figure.profile ? figure.profile : '' %></textarea>
-
+<textarea id="biography" name="profile" class="hidden"><%- figure && figure.profile ? figure.profile : '' %></textarea>
+      
       <!-- Form Actions -->
       <div
         class="flex items-center justify-end space-x-4 pt-4 border-t border-gray-200 dark:border-gray-700"
@@ -622,6 +575,7 @@
         >
           Cancel
         </button>
+        
         <button
           type="submit"
           class="btn-primary"
@@ -630,6 +584,53 @@
         </button>
       </div>
     </form>
+    <!-- Delete Action -->
+          <form action="/admin/figures/<%= figure.id %>?_method=DELETE" method="POST" class="inline">
+            <button 
+              type="submit" 
+              class="p-2 text-red-600 dark:text-red-400 hover:bg-red-100/60 dark:hover:bg-red-900/40 rounded-lg transition-colors focus:outline-none" 
+              title="Delete figure"
+              onclick="return confirm('Are you sure you want to delete <%= figure.full_name %>?')"
+            >
+              Delete
+            </button>
+          </form>
   </div>
 </section>
 
+<script>
+
+  // while updating figure in case you unchecked the checkbox, date will  delete, won't save to database
+  document.getElementById('death_date_confirm').addEventListener('change', () => {
+    if(!this.checked){
+      document.getElementById('dodEnglish').value = '';
+      document.getElementById('dodHijiri').value = '';
+    }
+  });
+
+  document.getElementById('birth_date_confirm').addEventListener('change', () => {
+    if(!this.checked){
+      document.getElementById('dobEnglish').value = '';
+      document.getElementById('dobHijiri').value = '';
+    }
+  })
+
+  document.getElementById('heir_apparent').addEventListener('change', () => {
+    if(!this.checked){
+      document.getElementById('heirFromEnglish').value = '';
+      document.getElementById('heirToEnglish').value = '';
+      document.getElementById('heirFrom').value = '';
+      document.getElementById('heirTo').value = '';
+    }
+  })
+
+  document.getElementById('ruler').addEventListener('change', ()=> {
+  if(!this.checked){
+    document.getElementById('rulerFromEnglish').value = '';
+    document.getElementById('rulerFrom').value = '';
+    document.getElementById('rulerToEnglish').value ='';
+    document.getElementById('rulerTo').value = '';
+  }
+
+  })
+</script>

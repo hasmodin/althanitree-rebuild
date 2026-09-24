@@ -4,6 +4,16 @@ import Photo from "./Photo.js";
 import Post from "./Post.js";
 import Message from "./Message.js";
 import User from "./User.js";
+import i18next from "../config/i18n.js"
+
+
+const sanitizeDate = (date) => {
+  if(date === undefined || date === null) return null;
+if(typeof date === "string"){
+  return date.trim() === "" ? null : date.trim()
+}
+  return date;
+};
 
 const Figure = sequelize.define(
   "figure",
@@ -43,10 +53,14 @@ const Figure = sequelize.define(
       allowNull: true,
     },
     member_group: DataTypes.STRING(50),
-    brother_hierchy: DataTypes.INTEGER,
+    brother_hierchy: {
+      type: DataTypes.INTEGER,
+      allowNull: true
+    },
     mother_name: DataTypes.STRING(50),
     dobHijiri: {
       type: DataTypes.DATE,
+      allowNull: true,
       get() {
         return (
           this.getDataValue("dobHijiri") &&
@@ -70,6 +84,7 @@ const Figure = sequelize.define(
     },
     dodHijiri: {
       type: DataTypes.DATE,
+      allowNull: true,
       get() {
         return (
           this.getDataValue("dodHijiri") &&
@@ -232,6 +247,28 @@ const Figure = sequelize.define(
   {
     timestamps: true,
     hooks: {
+      beforeValidate: (figure) => {
+          const dateFields = [
+          "dobHijiri",
+          "dobEnglish",
+          "dodHijiri",
+          "dodEnglish",
+          "rulerFrom",
+          "rulerTo",
+          "rulerToEnglish",
+          "rulerFromEnglish",
+          "heirFrom",
+          "heirTo",
+          "heirToEnglish",
+          "heirFromEnglish",
+          ];
+          dateFields.forEach((field) => {
+            const currentValue = figure.getDataValue(field)
+           if(currentValue !== undefined){
+            figure.setDataValue(field, sanitizeDate(currentValue))
+           }
+          });
+      },
       beforeSave: (figure, options) => {
         try {
           return (figure.full_name = setFullName(figure));
@@ -265,19 +302,20 @@ const setFullName = (figure) => {
   let fullname = "";
 
   if (!figure.first_name || figure.first_name.trim() == "") return null;
+  const t = i18next.t.bind(i18next);
 
-  fullname = `${__("sheikh")} ${figure.first_name}`;
+  fullname = `${t("sheikh")} ${figure.first_name}`;
   fullname +=
     figure.second_name && typeof figure.second_name != "undefined"
-      ? ` ${__("bin")} ${figure.second_name}`
+      ? ` ${t("bin")} ${figure.second_name}`
       : "";
   fullname +=
     figure.third_name && typeof figure.third_name != "undefined"
-      ? ` ${__("bin")} ${figure.third_name}`
+      ? ` ${t("bin")} ${figure.third_name}`
       : "";
   fullname +=
     figure.fourth_name && typeof figure.fourth_name != "undefined"
-      ? ` ${__("bin")} ${figure.fourth_name}`
+      ? ` ${t("bin")} ${figure.fourth_name}`
       : "";
   fullname +=
     figure.last_name && typeof figure.last_name != "undefined"

@@ -31,6 +31,17 @@ export const getAllMessage = async (req, res) => {
   }
 };
 
+export const createMessage = async(req, res) => {
+  const {id} = req.params
+    try {
+      console.log(req.body);
+      return res.redirect(`/${id}`)
+    } catch (error) {
+      console.log(error)
+      return res.redirect(`/${id}`)
+    }
+}
+
 export const getEditForm = async (req, res) => {
   try {
     const message = await Message.findByPk(req.params.id);

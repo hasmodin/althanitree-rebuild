@@ -5,12 +5,11 @@
   <h2
     class="mb-6 text-center text-md sm:text-lg font-semibold text-gray-900 dir-auto dark:text-white"
   >
-    We would be delighted if you could share any additional information you have
-    about this person.
+  <%= t('We are pleased participation by providing us with any additional information about this character'); %>
   </h2>
 
   <form
-    action="/message"
+    action="/messages"
     method="POST"
     enctype="multipart/form-data"
     class="space-y-4"
@@ -22,7 +21,7 @@
         <input
           type="text"
           name="name"
-          placeholder="Name"
+          placeholder="<%= t('Name') %>"
            class="input-style"
         />
       </div>
@@ -31,7 +30,7 @@
         <input
           type="email"
           name="email"
-          placeholder="Email"
+          placeholder="<%= t('Email') %>"
            class="input-style"
         />
       </div>
@@ -40,7 +39,7 @@
         <input
           type="number"
           name="mobile"
-          placeholder="Mobile number"
+          placeholder="<%= t('Mobile No') %>"
            class="input-style"
         />
       </div>
@@ -50,7 +49,7 @@
         <input
           type="text"
           name="subject"
-          placeholder="Subject"
+          placeholder="<%= t('Subject') %>"
            class="input-style"
         />
       </div>
@@ -62,13 +61,14 @@
         for="photo"
         class="block text-sm font-medium text-gray-900 dark:text-white"
       >
-        Personal photo
+       <%= t('Photo') %>
       </label>
       <input
         type="file"
         id="photo"
         name="photo"
          class="input-style"
+         
       />
     </div>
 
@@ -77,7 +77,7 @@
       <textarea
         name="comment"
         rows="4"
-        placeholder="Write your comment here..."
+        placeholder="<%= t('Commentary or translation') %>"
          class="input-style"
       ></textarea>
     </div>
@@ -100,7 +100,7 @@
         type="reset"
         class="btn-secondary"
       >
-        Cancel
+        <%= t('Cancel') %>
       </button>
 
       <!-- Send Button -->
@@ -108,7 +108,7 @@
         type="submit"
         class="btn-primary"
       >
-        Send
+        <%= t('Send') %>
       </button>
     </div>
   </form>

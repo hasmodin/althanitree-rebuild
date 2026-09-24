@@ -1,7 +1,7 @@
 <!-- views/includes/figureItem.ejs -->
 <div class="grid grid-cols-1 gap-3 w-full">
   <% if (typeof figures !== 'undefined' && figures && figures.length > 0) { %>
-    <% figures.forEach(function(figure) { %>
+    <% figures.forEach((figure) => { %>
       <div 
         x-show="searchTerm === '' || '<%= figure.full_name %>'.toLowerCase().includes(searchTerm.toLowerCase())"
         @click="

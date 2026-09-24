@@ -36,7 +36,7 @@
                 type="text"
                 id="search-input"
                 x-model="selectedFatherName"
-                name="father"  
+                name="father_fullName"  
                 placeholder="Search or select father"
                 class="input-style pl-12 w-full"
                 readonly
@@ -59,16 +59,20 @@
             </div>
           </div>
           <!-- Brother Hierarchy -->
+           
           <div class="space-y-1">
-        
+            
             <input
               type="number"
               id="brother_hierchy"
+              placeholder="0"
+            
               name="brother_hierchy"
-              placeholder="brother_hierchy"
-             class="input-style"
+              class="input-style"
             />
+            <span class="text-xs text-gray-400">Brother-hierchy</span>
           </div>
+          
 
           <!-- Mother -->
           <div class="space-y-1">
@@ -545,12 +549,3 @@
   </div>
 </section>
 
-<!-- <script>
-  const searchBtn = document.getElementById("figure-search-btn");
-  const figureItems = document.getElementById("figure-item");
-  searchBtn.addEventListener('click', (e) => {
-    e.preventDefault();
-    console.log("Clicked")
-    window.open(figureItems)
-  })
-</script> -->

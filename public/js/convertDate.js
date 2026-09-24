@@ -10,7 +10,7 @@ function convertGregorianToHijiri(gregorianDateStr, targetHijiriInputId) {
 
   try {
     // Parse Gregorian YYYY-MM-DD and output strict Hijri iYYYY-iMM-iDD
-    const hijriDate = moment(gregorianDateStr, 'YYYY-MM-DD').format('iDD/iMM/iYYYY');
+    const hijriDate = moment(gregorianDateStr, 'YYYY-MM-DD').format('iYYYY-iMM-iDD');
     
     hijiriInput.value = hijriDate; // Result: "1445-12-11"
   } catch (error) {
