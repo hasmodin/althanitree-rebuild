@@ -43,11 +43,11 @@ export const createChart = async (req, res) => {
     const buffer = req.file.buffer;
     const mimetype = req.file.mimetype;
     const originalname = req.file.originalname;
-    const imageUrl = await uploadToGCS({
+    const imageUrl = await uploadToGCS(
       buffer,
       mimetype,
       originalname
-    })
+    )
     const chart = await Chart.create({
       name: req.body.name,
       caption: req.body.caption,

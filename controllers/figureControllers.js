@@ -146,7 +146,7 @@ export const getEditForm = async (req, res) => {
   console.log("--->HITS ROUTE<---");
   try {
     const figure = await Figure.findByPk(req.params.id, {
-      include: [ {model: Figure, as:'father'}]
+      include: [ {model: Figure, as:'father'}, {model: Figure, as:'children'}]
     });
     if (!figure) {
       req.flash("errMsg", "Figure not found.");

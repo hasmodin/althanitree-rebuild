@@ -9,13 +9,14 @@
   </h2>
 
   <form
-    action="/messages"
+    action="/<%= figure.id %>"
     method="POST"
     enctype="multipart/form-data"
     class="space-y-4"
   >
     <!-- 2x2 Grid for Inputs -->
     <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+      
       <!--  Name -->
       <div>
         <input
@@ -67,7 +68,7 @@
         type="file"
         id="photo"
         name="photo"
-         class="input-style"
+        class="input-style"
          
       />
     </div>

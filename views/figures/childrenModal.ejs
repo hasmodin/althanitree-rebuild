@@ -1,0 +1,112 @@
+<div 
+  x-show="show" 
+  x-transition.opacity
+    x-clock
+  class="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4"
+  style="display: none;"
+  dir="rtl"
+>
+  <!-- Modal Card -->
+  <div 
+    @click.outside="show = false" 
+    class="flex flex-col max-w-4xl w-full  max-h-screen rounded-lg bg-white dark:bg-gray-800 p-6 shadow-xl"
+  >
+    <div class="flex items-center justify-between border-b pb-3">
+      <h3 class="text-lg dark:text-white font-bold">Rearrange Children Hierarchy(functionality is not working, yet to implement)</h3>
+      <button type="button" @click.prevent="show = false" class="text-gray-700 dark:text-white sm:text-2xl hover:text-black">&times;</button>
+    </div>
+
+    <!-- Drag & Drop Children List -->
+    <div 
+      class="mt-4 space-y-2 overflow-y-auto"
+      x-data="{
+        init() {
+          new Sortable($el, {
+            animation: 150,
+            ghostClass: 'bg-blue-50',
+            onEnd: (evt) => {
+              console.log('New index order:', evt.oldIndex, '->', evt.newIndex);
+            }
+          });
+        }
+      }",
+      <!-- async saveChildrenOrder(){
+        if(!this.Sortable) return ;
+        const orderedIds = this.sortable.toArray();
+        this.saving = true;
+
+        try{
+            const response = await fetch('/admin/figures', {
+                method: 'POST',
+                headers: {
+                    'Content-type': 'application/json'
+                }, 
+                body: JSON.stringify({orderedIds})
+            });
+            const result = await response.json();
+            console.log(result)
+            if(result.success){
+                show = false;
+                window.location.reload(); // refresh to reflect changes
+            }else {
+                console.log('Failed to save hierarchy order')
+            }
+        }catch(err) {
+            console.log(err.message)
+        }finally{
+            this.saving = false;
+        }
+      } -->
+    >
+      <% if (figure && figure.children && figure.children.length > 0) { %>
+        <% figure.children.forEach(function(child) { %>
+          <div 
+            data-id="<%= child.id %>" 
+            class="flex flex-col items-start  rounded border border-gray-200 bg-gray-700 p-3 shadow-sm hover:cursor-grab active:cursor-grabbing"
+          >
+            <div class="flex items-center gap-3">
+        
+              
+                <img src="<%= child.profile_photo %>" alt="<%= child.full_name %>" class="w-16 h-16 object-cover rounded-md">
+          
+              <h2 class="font-medium text-gray-800 dark:text-white"><%= child.full_name %></h2>
+                
+            </div>
+          <%  if(child.dodHijiri || child.dobEnglish) { %>
+                     <div>
+                    <span class="dark:text-white text-xs">Death of Date: <%=  child.dodHijiri ? new Date(child.dodHijiri).toISOString().split('T')[0] : "N/A" %></span>
+                    <span class="dark:text-white text-xs">Birth of Date: <%= child.dobEnglish ?  new Date(child.dobEnglish).toISOString().split('T')[0] : "N/A"  %></span>
+                
+                </div>
+          <%  } %>
+           
+                <p class="dark:text-white text-xs"><%= child && child.profile.length > 100 ? child.profile.slice(0, 100) : child.profile %> </p>
+          </div>
+        <% }); %>
+      <% } else { %>
+        <p class="text-center text-sm text-gray-500 py-4">No children linked to this figure.</p>
+      <% } %>
+    </div>
+
+    <!-- Action Buttons -->
+    <div class="mt-6 flex justify-end gap-2 border-t pt-3" dir="auto">
+      <button 
+        type="button" 
+        @click="show = false" 
+        class="btn-secondary"
+      >
+        Cancel
+      </button>
+      <button 
+        type="button" 
+        
+        @click= "show = false"
+        
+        class="btn-primary"
+
+      >
+      Save Order
+      </button>
+    </div>
+  </div>
+</div>

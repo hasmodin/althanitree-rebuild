@@ -1,5 +1,6 @@
 import Message from "../models/Message.js";
 import Figure from "../models/Figure.js";
+import { uploadToGCS } from "../helper/helper.js";
 
 // for admin
 export const getAllMessage = async (req, res) => {
@@ -32,14 +33,26 @@ export const getAllMessage = async (req, res) => {
 };
 
 export const createMessage = async(req, res) => {
-  const {id} = req.params
-    try {
-      console.log(req.body);
-      return res.redirect(`/${id}`)
-    } catch (error) {
-      console.log(error)
-      return res.redirect(`/${id}`)
-    }
+  // console.log("---> HITS MESSAGE CREATE ROUTE <--" )
+  // console.log(req.body);
+  // console.log(req.file);
+  const {buffer, mimetype, originalname } = req.file;
+  const photoUrl = uploadToGCS(buffer, mimetype, originalname)
+try {
+  const message = await Figure.create({
+    ...req.body,
+    photo: photoUrl ? photoUrl : "",
+    fid: req.params.id
+  })
+  // console.log(message);
+  req.flash("successMsg", "Message sent.");
+ return  res.redirect(`/${req.params.id}`)
+} catch (error) {
+  req.flash("errMsg", error.message);
+  return res.redirect(`/${req.params.id}`)
+}
+ 
+  
 }
 
 export const getEditForm = async (req, res) => {
@@ -81,6 +94,24 @@ export const updateMessage = async (req, res) => {
     res.redirect(`/admin/messages/${req.params.id}/edit`);
   }
 };
+
+
+export const deleteMessage = async(req, res) => {
+  try {
+    const message = await Figure.findByPk(req.params.id)
+    if(!message) {
+      req.flash("errMsg", "Message not found!");
+      return res.redirect("/admin/messages")
+    }
+   await message.destroy();
+   req.flash("successMsg", "Message deleted successfully!");
+   return res.redirect("/admin/messages")
+
+  } catch (error) {
+    req.flash("errMsg", error.message);
+    res.redirect("/admin/messages")
+  }
+}
 
 export const getMessagesByStatus = async (req, res) => {
   //   console.log("---> HITS ROUTE <---");

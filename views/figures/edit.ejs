@@ -569,13 +569,16 @@
         class="flex items-center justify-end space-x-4 pt-4 border-t border-gray-200 dark:border-gray-700"
         dir="auto"
       >
-        <button
+        <!-- <button
           type="reset"
           class="btn-secondary"
         >
           Cancel
-        </button>
-        
+        </button> -->
+        <a href="/admin/figures" class="btn-secondary">Cancel</a>
+
+       
+          
         <button
           type="submit"
           class="btn-primary"
@@ -584,23 +587,33 @@
         </button>
       </div>
     </form>
+    <div class="flex items-center justify-start gap-2">
+            
     <!-- Delete Action -->
           <form action="/admin/figures/<%= figure.id %>?_method=DELETE" method="POST" class="inline">
             <button 
               type="submit" 
-              class="p-2 text-red-600 dark:text-red-400 hover:bg-red-100/60 dark:hover:bg-red-900/40 rounded-lg transition-colors focus:outline-none" 
+              class="px-2 py-1 bg-red-500 text-white rounded-md cursor-pointer hover:underline"
               title="Delete figure"
               onclick="return confirm('Are you sure you want to delete <%= figure.full_name %>?')"
             >
               Delete
             </button>
           </form>
+
+          <!-- children Modal for rearranging children order -->
+          <div class="" x-data="{show:false}"  x-effect="document.body.classList.toggle('overflow-hidden', show)">
+            <button type="button" @click.prevent.stop="show=true" class="px-2 py-1 bg-amber-400 rounded-md text-white cursor-pointer hover:underline font-normal"> View Children </button>
+
+            <%- include("./childrenModal"), {figure} %>
+            </div>
+    </div>
   </div>
 </section>
 
 <script>
 
-  // while updating figure in case you unchecked the checkbox, date will  delete, won't save to database
+  // while updating figure in case you unchecked the checkbox, date will  delete, it won't save to the database
   document.getElementById('death_date_confirm').addEventListener('change', () => {
     if(!this.checked){
       document.getElementById('dodEnglish').value = '';
