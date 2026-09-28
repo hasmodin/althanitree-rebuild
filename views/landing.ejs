@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="keywords" content="شجرة آل ثاني , Al Thani, Al-Thani, Al Thani Family, Al Thani Family Tree">
+    <title>شجرة آل ثاني </title>
+    
+    <link rel="icon" type="image/png" href="/favicon-32x32.png" sizes="32x32" />
+
+
+    <script src="/js/createjs-2015.11.26.min.js"></script>
+    <script src="/js/Thany_Tamem.js"></script>
+    <script type="text/javascript">	
+		var canvas, stage, exportRoot, anim_container, dom_overlay_container, fnStartAnimation;
+		function init() {
+			canvas = document.getElementById("canvas");
+			anim_container = document.getElementById("animation_container");
+			dom_overlay_container = document.getElementById("dom_overlay_container");
+			var comp=AdobeAn.getComposition("25E568998E988843926DF1178AB87343");
+			var lib=comp.getLibrary();
+			var loader = new createjs.LoadQueue(false);
+			loader.addEventListener("fileload", function(evt){handleFileLoad(evt,comp)});
+			loader.addEventListener("complete", function(evt){handleComplete(evt,comp)});
+			var lib=comp.getLibrary();
+			loader.loadManifest(lib.properties.manifest);
+		}
+		function handleFileLoad(evt, comp) {
+			var images=comp.getImages();	
+			if (evt && (evt.item.type == "image")) { images[evt.item.id] = evt.result; }	
+		}
+		function handleComplete(evt,comp) {
+			//This function is always called, irrespective of the content. You can use the variable "stage" after it is created in token create_stage.
+			var lib=comp.getLibrary();
+			var ss=comp.getSpriteSheet();
+			var queue = evt.target;
+			var ssMetadata = lib.ssMetadata;
+			for(i=0; i<ssMetadata.length; i++) {
+				ss[ssMetadata[i].name] = new createjs.SpriteSheet( {"images": [queue.getResult(ssMetadata[i].name)], "frames": ssMetadata[i].frames} )
+			}
+			exportRoot = new lib.Thany_Tamem();
+			stage = new lib.Stage(canvas);
+			stage.addChild(exportRoot);	
+			//Registers the "tick" event listener.
+			fnStartAnimation = function() {
+				createjs.Ticker.setFPS(lib.properties.fps);
+				createjs.Ticker.addEventListener("tick", stage);
+			}	    
+			//Code to support hidpi screens and responsive scaling.
+			function makeResponsive(isResp, respDim, isScale, scaleType) {		
+				var lastW, lastH, lastS=1;		
+				window.addEventListener('resize', resizeCanvas);		
+				resizeCanvas();		
+				function resizeCanvas() {			
+					let w = lib.properties.width;
+					let h = lib.properties.height;
+
+					let iw = window.innerWidth;
+					let ih=window.innerHeight;
+
+					let pRatio = window.devicePixelRatio || 1;
+					let xRatio = iw/w
+					let yRatio = ih/h; 
+					let sRatio = 1;
+					
+					if(isResp) {                
+						if((respDim=='width'&&lastW==iw) || (respDim=='height'&&lastH==ih)) {                    
+							sRatio = lastS;                
+						}				
+						else if(!isScale) {					
+							if(iw<w || ih<h)						
+								sRatio = Math.min(xRatio, yRatio);				
+						}				
+						else if(scaleType==1) {					
+							sRatio = Math.min(xRatio, yRatio);				
+						}				
+						else if(scaleType==2) {					
+							sRatio = Math.max(xRatio, yRatio);				
+						}			
+					}			
+					canvas.width = w*pRatio*sRatio;
+					canvas.height = h*pRatio*sRatio;
+					
+					canvas.style.width = dom_overlay_container.style.width = anim_container.style.width =  w*sRatio+'px';				
+					canvas.style.height = anim_container.style.height = dom_overlay_container.style.height = h*sRatio+'px';
+					
+					stage.scaleX = pRatio*sRatio;			
+					stage.scaleY = pRatio*sRatio;			
+					lastW = iw; lastH = ih; lastS = sRatio;		
+				}
+			}
+			makeResponsive(true,'both',false,1);	
+			AdobeAn.compositionLoaded(lib.properties.id);
+			fnStartAnimation();
+		}
+	</script>
+	<style>
+
+		body{ 
+			margin:0px; 
+			background: url("/images/bg4.jpg") no-repeat center center fixed;
+			background-size: cover;
+		}
+		
+		#animation_container{
+			margin: 10px auto;
+		}
+		
+		#enter{
+			width: 180px;
+			margin: 0 auto;
+		}
+		#enter a{
+			cursor: pointer;
+		}
+		
+	</style>
+</head>
+<body onload="init();">
+	<div id="animation_container">
+		<canvas id="canvas"></canvas>
+		<div id="dom_overlay_container"></div>
+	</div>
+	<div id="enter" class="center">
+		<a href="/"><img alt="Enter" src="/images/Enter.png"></a>
+    </div>	
+    
+	
+</body>
+</html>

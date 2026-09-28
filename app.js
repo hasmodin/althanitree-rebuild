@@ -1,4 +1,10 @@
-import "dotenv/config";
+// import dotenv from "dotenv"
+// if(process.env.NODE_ENV !== "production") {
+//    dotenv.config();
+// }
+import "dotenv/config.js";
+
+
 import express from "express";
 import path from "path";
 import engine from "ejs-mate";
@@ -17,6 +23,8 @@ import messageRoutes from "./routes/messageRoutes.js";
 import figureRoutes from "./routes/figureRoutes.js";
 import i18next from "./config/i18n.js";
 import middleware from "i18next-http-middleware";
+import SequelizeStoreFactory from "connect-session-sequelize";
+import {sequelize} from "./database/index.js"
 
 
 const app = express();
@@ -39,15 +47,28 @@ app.set("views", path.join(__dirname, "views"));
 app.use(express.static(path.join(__dirname, "public")));
 
 // connection to database
-connectionDB();
+await connectionDB();
 
 // body parser
 app.use(express.json()); // to parse json data
 app.use(express.urlencoded({ extended: true })); // to parse URL encoded HTML form data
 
+
+// Initialize sequelize session store
+const SequelizeStore = SequelizeStoreFactory(session.Store);
+const sessionStore = new SequelizeStore({
+  db: sequelize,
+  tableName: 'Session', // name of the table created in Mysql
+  checkExpirationInterval: 15 * 60 * 1000, // clear expired sessions in every 15 min 
+  expiration: 24 * 60 * 60 * 1000 // 24 hours in milliseconds
+})
+// create table in mysql automatically
+ sessionStore.sync()
+ 
 //  initializing session
 const sessionOptions = {
-  secret: process.env.SESSION_SECRET || "sdklfjlsdkjfldsjfl",
+  store: sessionStore,
+  secret: process.env.SESSION_SECRET,
   resave: false,
   saveUninitialized: false,
   cookie: {
@@ -71,15 +92,26 @@ app.use((req, res, next) => {
   res.locals.cloudFlare_site_key = process.env.CLOUDFLARE_SITE_KEY;
   res.locals.ADMIN_EMAIL = process.env.ADMIN_EMAIL;
   res.locals.t = req.t; // for translation
+  res.locals.currUser = req.session.user;
  
 
   next();
 });
 
+// render landing page
+app.get("/landing", (req, res) => {
+    res.render("landing")
+} )
 
 // Redirect root URL directly to figure ID 1
 app.get('/', (req, res) => {
-  return res.redirect(301, '/1');
+  if(process.env.NODE_ENV !== "dev" || req.query.testLanding === "true") {
+    if(!req.session.landed){
+       req.session.landed = true
+        return res.redirect("/landing")
+    }
+  }
+  return res.redirect('/1');
 });
 
 // testing session routes

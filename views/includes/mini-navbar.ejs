@@ -122,10 +122,13 @@
     </div>
 
     <!-- 6. Admin User Link -->
-    <a href="/admin" class="transition-colors">
+   <%  if(currUser && currUser.type == "admin") { %>
+       <a href="/admin" class="transition-colors">
       <i
         class="fa-regular fa-circle-user text-[#bd961f] opacity-75 hover:opacity-100"
       ></i>
     </a>
+  <%   } %>
+   
   </div>
 </section>

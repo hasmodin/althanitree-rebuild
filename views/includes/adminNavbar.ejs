@@ -111,6 +111,9 @@
           </div>
         </div>
 
+
+     <%   if(currUser && currUser.type != "admin") { %>
+
         <!-- Photos -->
         <div class="relative group">
           <button
@@ -137,6 +140,8 @@
           </div>
         </div>
 
+
+     
         <!-- Posts -->
         <div class="relative group">
           <button
@@ -162,6 +167,7 @@
             >
           </div>
         </div>
+        <% } %>
 
         <!-- The Boss -->
         <div class="relative group">

@@ -2,6 +2,7 @@ import jwt from "jsonwebtoken";
 import User from "../models/User.js";
 import bcrypt from "bcrypt";
 import { verifyTurnstileToken } from "../utils/cloudFlare.js";
+import Figure from "../models/Figure.js"
 
 export const getLoginForm = (req, res) => {
   res.render("admin/auths/login");
@@ -25,8 +26,19 @@ export const getForgotPasswordForm = (req, res) => {
   res.render("admin/auths/forgotPassword", { token });
 };
 
-export const getRegisterForm = (req, res) => {
-  res.render("admin/auths/register");
+export const getRegisterForm = async(req, res) => {
+  try {
+      const figures = await Figure.findAll(
+       {
+        attributes: ['id', 'profile_photo', 'full_name']
+      }
+    )
+     res.render("admin/auths/register", {figures});
+  } catch (error) {
+    console.log(error)
+    res.redirect("/admin/auth/register")
+  }
+ 
 };
 
 export const registerUser = async (req, res) => {
@@ -38,16 +50,23 @@ export const registerUser = async (req, res) => {
       req.flash("errMsg", "CAPTCHA verification failed. Please try again.");
       return res.status(400).redirect("/admin/auths/login");
     }
-
+    
     // Register user logic start here
     let { username, password, roles } = req.body;
     if (!username || !password || !roles) {
       req.flash("errMsg", "All fields are required");
       return res.redirect("/admin/users/register");
     }
+    const { father_fullName} = req.body;
+    const figure = await Figure.findOne({where: {full_name: father_fullName}});
+    if(!figure){
+      req.flash("errMsg", "Figure not found.");
+      return res.redirect("/admin/auths/register")
+    }
 
     // const hashPassword = await bcrypt.hash(password, process.env.SALT || 10);
     const newUser = await User.create({
+      fid: figure.id,
       usr: username,
       pwd: password,
       type: roles,

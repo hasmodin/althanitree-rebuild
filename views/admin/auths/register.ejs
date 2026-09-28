@@ -1,18 +1,18 @@
 <%- layout("layouts/admin-boiler") %>
 
-<div class=" max-w-2xl mx-auto my-10 bg-white p-8 rounded-xl shadow-md  dark:bg-gray-800 ">
-  <h1 class="text-2xl font-bold text-gray-800 mb-6 text-center dark:text-white">Register New User</h1>
+<div class=" max-w-2xl mx-auto my-10 bg-white p-8 rounded-xl shadow-md  dark:bg-gray-800" dir="rtl">
+  <h1 class="text-2xl font-bold text-gray-800 mb-6 text-center dark:text-white"><%= t('User Registrations') %></h1>
   
   <form action="/admin/auths/register" method="POST" class="space-y-5">
     
     <!-- Username Field -->
     <div>
-      <label for="username" class="block text-sm font-medium text-gray-700 mb-1 dark:text-white">Username-(Email)</label>
+      <label for="username" class="block text-sm font-medium text-gray-700 mb-1 dark:text-white"><%= t('Email') %></label>
       <input 
         type="email" 
         id="username" 
         name="username" 
-        placeholder="Your email is username"
+        
         required
         class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-colors text-sm text-gray-400 placeholder-gray-400"
       >
@@ -20,7 +20,7 @@
 
     <!-- Password Field -->
     <div>
-      <label for="password" class="block text-sm font-medium text-gray-700 mb-1 dark:text-white">Password</label>
+      <label for="password" class="block text-sm font-medium text-gray-700 mb-1 dark:text-white"><%= t('Password') %></label>
       <input 
         type="password" 
         id="password" 
@@ -33,29 +33,61 @@
 
     <!-- Roles Select Field -->
     <div>
-      <label for="roles" class="block text-sm font-medium text-gray-700 mb-1 dark:text-white">Roles</label>
+      <label for="roles" class="block text-sm font-medium text-gray-700 mb-1 dark:text-white"><%= t('Role') %></label>
       <select 
         name="roles" 
         id="roles"
         required
-        class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-colors text-sm text-gray-400 dark:bg-gray-800 dark:text-gray-400 bg-white"
+        class="w-full py-2  border border-gray-300 rounded-lg  focus:ring-blue-500 focus:border-blue-500 outline-none transition-colors text-sm text-gray-400 dark:bg-gray-800 dark:text-gray-400 bg-white"
       >
-        <option value="" selected disabled>Choose roles</option>
-        <option value="admin">Admin</option>
-        <option value="normal">Normal</option>
+        <option value="" selected disabled><%= t('Role') %></option>
+        <option value="admin"><%= t('Admin') %></option>
+        <option value="normal"><%= t('Normal') %></option>
       </select>
+    </div>
+
+
+    <div class="relative" x-data="{showSearch: false, searchTerm: '', selectedFatherName: '', selectedFatherId: ''}">
+        <!-- Modal included -->
+             <%- include('../../figures/quickSearchModal', {figures}) %>
+      <label for="search-figure" class="block text-sm font-medium text-gray-700 mb-1 dark:text-white"><%= t('Related Figure') %></label>
+      <input 
+        type="input" 
+        id="search-figure" 
+        name="father_fullName"  
+        x-model="selectedFatherName"
+        
+        readonly
+       
+        
+        
+        class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-colors text-sm text-gray-400 placeholder-gray-400"
+      >  
+              <button
+              type="button"
+              @click.prevent.stop="showSearch = true"
+              title="Search Figure"
+              class="absolute top-6 left-0 px-2 py-3 bg-linear-to-r rounded-l-lg z-20  cursor-pointer text-white from-cyan-500 to-blue-500 flex items-center justify-center "
+            >
+              <i class="fa-solid fa-magnifying-glass text-sm"></i>
+            </button>
+            
+      
     </div>
 
     <!-- Cloudflare Turnstile Widget -->
   <div class="cf-turnstile" data-sitekey="<%= process.env.CLOUDFLARE_SITE_KEY %>"></div>
 
     <!-- Submit Button -->
-    <button 
+  <div class="max-w-2xl flex items-center gap-4 justify-end">
+      <button 
       type="submit" 
-      class=" cursor-pointer w-full py-2.5 px-4  bg-blue-600 hover:bg-blue-700 text-white font-medium text-sm rounded-lg shadow transition-colors focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2"
+      class=" cursor-pointer w-full py-2.5 px-4  bg-linear-to-r from-cyan-500 to-blue-500 text-white font-medium text-sm rounded-lg shadow transition-colors focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2"
     >
-      Register User
+      <%= t('Register') %>
     </button>
+    <a href="/admin" class="btn-secondary"><%= t('Cancel') %></a>
+  </div>
     
   </form>
 </div>
