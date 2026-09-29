@@ -3,8 +3,9 @@ import { sequelize } from "../database/index.js";
 import Photo from "./Photo.js";
 import Post from "./Post.js";
 import Message from "./Message.js";
-import User from "./User.js";
+
 import i18next from "../config/i18n.js"
+import User from "./User.js";
 
 
 const sanitizeDate = (date) => {
@@ -281,7 +282,7 @@ const Figure = sequelize.define(
 );
 
 Figure.belongsTo(Figure, { as: "father", foreignKey: "fid" });
-Figure.hasOne(User, { foreignKey: "fid", onDelete: "cascade", hooks: true });
+
 
 Figure.hasMany(Figure, { as: "children", foreignKey: "fid" });
 Figure.hasMany(Photo, { foreignKey: "fid", onDelete: "cascade", hooks: true });
@@ -297,6 +298,7 @@ Post.belongsTo(Figure, { foreignKey: "fid" });
 Message.belongsTo(Figure, { foreignKey: "fid" });
 
 export default Figure;
+
 
 const setFullName = (figure) => {
   let fullname = "";

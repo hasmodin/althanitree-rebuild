@@ -1,13 +1,16 @@
-import User from "../models/User.js";
+import {User, Figure} from "../models/index.js";
+
 
 
 export const getAllUsers = async(req, res) => {
     try {
         let users = await User.findAll({
             attributes: {exclude: ["pwd"]},
-            order: [["createdAt", "DESC"]]
+            order: [["createdAt", "DESC"]],
+            include: [{model: Figure, attributes: ['id', 'full_name'], required: false}]
         });
-        console.log(`Found ${users.length} users.`)
+        
+        // console.log(`Found ${users.length} users.`)
          return res.render("users/index", {users})
     } catch (error) {
         req.flash("errMsg", error.message);

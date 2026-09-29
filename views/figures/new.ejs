@@ -7,7 +7,7 @@
   <!-- Header Banner -->
   <div class="bg-linear-to-r from-cyan-500 to-blue-600 px-6 py-6 text-center">
     <h1 class="text-xl sm:text-2xl text-white font-bold tracking-wide">
-      Creating a Figure
+     <%= t('Create Figure') %>
     </h1>
   </div>
 
@@ -20,7 +20,7 @@
         <h2
           class="text-base font-semibold text-gray-800 dark:text-gray-100 mb-4 border-b pb-2 border-gray-200 dark:border-gray-600"
         >
-          Family & Relations
+          <%= t('Family & Relations') %>
         </h2>
         
         
@@ -37,7 +37,7 @@
                 id="search-input"
                 x-model="selectedFatherName"
                 name="father_fullName"  
-                placeholder="Search or select father"
+                placeholder="<%= t('Figure search...') %>"
                 class="input-style pl-12 w-full"
                 readonly
                 @click="showSearch=true"
@@ -69,7 +69,7 @@
               name="brother_hierchy"
               class="input-style"
             />
-            <span class="text-xs text-gray-400">Brother-hierchy</span>
+            <span class="text-xs text-gray-400"><%= t('Brother-hierarchy') %></span>
           </div>
           
 
@@ -80,7 +80,7 @@
               type="text"
               id="mother"
               name="mother_name"
-              placeholder="Mother's name"
+              placeholder="<%= t('Mother') %>"
               class="input-style"
             />
           </div>
@@ -92,7 +92,7 @@
               type="text"
               id="member-group"
               name="member_group"
-              placeholder="Group name"
+              placeholder="<%= t('Member Group') %>"
             class="input-style"            />
           </div>
         </div>
@@ -105,7 +105,7 @@
         <h2
           class="text-base font-semibold text-gray-800 dark:text-gray-100 mb-4 border-b pb-2 border-gray-200 dark:border-gray-600"
         >
-          Personal Name
+         <%= t('Personal Name') %>
         </h2>
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
           <div class="space-y-1">
@@ -114,7 +114,7 @@
               type="text"
               id="first-name"
               name="first_name"
-              placeholder="First name"
+              placeholder="<%= t('First Name') %>"
               class="input-style"
             />
           </div>
@@ -126,7 +126,7 @@
               id="second-name"
               name="second_name"
               x-model="secondName"
-              placeholder="Second name"
+              placeholder="<%= t('Second Name') %>"
               class="input-style"
             />
           </div>
@@ -137,7 +137,7 @@
               type="text"
               id="third-name"
               name="third_name"
-              placeholder="Third name"
+              placeholder="<%= t('Third Name') %>"
                 class="input-style"
             />
           </div>
@@ -148,7 +148,7 @@
               type="text"
               id="fourth-name"
               name="fourth_name"
-              placeholder="Fourth name"
+              placeholder="<%= t('Fourth Name') %>"
               class="input-style"
             />
           </div>
@@ -167,7 +167,7 @@
             <h3
               class="text-base font-semibold text-gray-800 dark:text-gray-100"
             >
-              Date of Birth
+             <%= t('Date of Birth') %>
             </h3>
             <div class="flex items-center space-x-2">
               <input
@@ -179,7 +179,7 @@
               <label
                 for="birth_date_confirm"
                 class="input-label" 
-                >Confirmed</label
+                ><%= t('Confirmed') %></label
               >
             </div>
           </div>
@@ -188,7 +188,7 @@
               <label
                 for="dobEnglish"
                 class="block text-xs text-gray-500 dark:text-gray-400 mb-1"
-                >Gregorian (English)</label
+                ><%= t('English') %></label
               >
               <input
                 type="date"
@@ -202,7 +202,7 @@
               <label
                 for="dobHijiri"
                 class="block text-xs text-gray-500 dark:text-gray-400 mb-1"
-                >Hijiri</label
+                ><%= t('Hijiri') %></label
               >
               <input
                 type="text"
@@ -227,7 +227,7 @@
             <h3
               class="text-base font-semibold text-gray-800 dark:text-gray-100"
             >
-              Date of Death
+            <%= t('Date of Death') %>
             </h3>
             <!-- TOGGLE SWITCH -->
             <label
@@ -236,7 +236,7 @@
             >
               <span
                 class="text-xs font-semibold text-gray-600 dark:text-gray-300 uppercase"
-                >Deceased</span
+                ><%= t('Deceased') %></span
               >
               <div class="relative">
                 <input
@@ -263,7 +263,7 @@
               <label
                 for="dodEnglish"
                 class="block text-xs text-gray-500 dark:text-gray-400 mb-1"
-                >Gregorian (English)</label
+                ><%= t('English') %></label
               >
               <input
                 type="date"
@@ -277,7 +277,7 @@
               <label
                 for="dodHijiri"
                 class="block text-xs text-gray-500 dark:text-gray-400 mb-1"
-                >Hijiri</label
+                ><%= t('Hijiri') %></label
               >
               <input
                 type="text"
@@ -295,7 +295,7 @@
               <label
                 for="death_cause"
                 class="block text-xs text-gray-500 dark:text-gray-400 mb-1"
-                >Death Cause</label
+                ><%= t('Cause of Death') %></label
               >
               <input
                 type="text"
@@ -322,7 +322,7 @@
             <h3
               class="text-base font-semibold text-gray-800 dark:text-gray-100"
             >
-              State Ruler
+              <%= t('Emir') %>
             </h3>
             <!-- TOGGLE SWITCH -->
             <label
@@ -331,7 +331,7 @@
             >
               <span
                 class="text-xs font-semibold text-gray-600 dark:text-gray-300 uppercase"
-                >Is Ruler</span
+                ></span
               >
               <div class="relative">
                 <input
@@ -356,7 +356,7 @@
           >
             <div>
               <label class="block text-xs text-gray-500 dark:text-gray-400 mb-1"
-                >Rule From (Eng)</label
+                ><%= t('Ruler From English') %></label
               >
               <div class="space-y-2">
                 <input
@@ -367,7 +367,7 @@
                   class="input-style"
                 />
                   <label class="block text-xs text-gray-500 dark:text-gray-400 mb-1"
-                >Rule From (Hijiri)</label
+                ><%= t('Ruler From Hijiri') %></label
               >
                 <input
                   type="text"
@@ -381,7 +381,7 @@
             </div>
             <div>
               <label class="block text-xs text-gray-500 dark:text-gray-400 mb-1"
-                >Rule To (Eng)</label
+                ><%= t('Ruler To English') %></label
               >
               <div class="space-y-2">
                 <input
@@ -392,7 +392,7 @@
                   class="input-style"
                 />
                 <label class="block text-xs text-gray-500 dark:text-gray-400 mb-1"
-                >Rule To (Hijiri)</label
+                ><%= t('Ruler To Hijiri') %></label
               >
                 <input
                   type="text"
@@ -418,7 +418,7 @@
             <h3
               class="text-base font-semibold text-gray-800 dark:text-gray-100"
             >
-              Crown Prince
+             <%= t('Heir Apparent') %>
             </h3>
             <!-- TOGGLE SWITCH -->
             <label
@@ -427,7 +427,7 @@
             >
               <span
                 class="text-xs font-semibold text-gray-600 dark:text-gray-300 uppercase"
-                >Is Crown Prince</span
+                ></span
               >
               <div class="relative">
                 <input
@@ -452,7 +452,7 @@
           >
             <div>
               <label class="block text-xs text-gray-500 dark:text-gray-400 mb-1"
-                >Tenure From (Eng)</label
+                >Heir From (Eng)</label
               >
               <div class="space-y-2">
                 <input
@@ -463,7 +463,7 @@
                   class="input-style"
                 />
                  <label class="block text-xs text-gray-500 dark:text-gray-400 mb-1"
-                >Tenure From (Hijri)</label
+                >Heir From (Hijri)</label
               >
                 <input
                   type="text"
@@ -477,7 +477,7 @@
             </div>
             <div>
               <label class="block text-xs text-gray-500 dark:text-gray-400 mb-1"
-                >Tenure To (Eng)</label
+                >Heir To (Eng)</label
               >
               <div class="space-y-2">
                 <input
@@ -488,7 +488,7 @@
                   class="input-style"
                 />
                  <label class="block text-xs text-gray-500 dark:text-gray-400 mb-1"
-                >Tenure To (Hijiri)</label
+                >Heir To (Hijiri)</label
               >
                 <input
                   type="text"
@@ -510,7 +510,7 @@
       >
         <label
           class="input-label"
-          >Biography</label
+          ><%= t('Bio') %></label
         >
 
         <!-- Quill Editor Container -->
@@ -537,12 +537,12 @@
         >
           Cancel
         </button> -->
-        <a href="/admin/figures" class="btn-secondary">Cancel</a>
+        <a  href="/admin/figures" class="btn-secondary"><%= t('Cancel') %></a>
         <button
           type="submit"
           class="btn-primary"
         >
-          Save Figure
+          <%= t('Add') %>
         </button>
       </div>
     </form>

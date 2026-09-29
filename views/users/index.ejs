@@ -79,7 +79,8 @@
 
       <!-- 4. Linked Figure -->
       <td class="px-6 py-4 capitalize text-gray-600 whitespace-nowrap dark:text-white">
-        <%= user.Figure ? user.Figure.name : 'N/A' %>
+        <%= (user.figure && user.figure.full_name) ? user.figure.full_name : 'N/A' %>
+        <!-- <span><%= user.figure ? user.figure.id : '' %></span> -->
       </td>
 
       <!-- 5. Username -->

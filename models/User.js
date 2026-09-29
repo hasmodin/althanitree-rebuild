@@ -1,6 +1,7 @@
 import { DataTypes } from "sequelize";
 import { sequelize } from "../database/index.js";
 import bcrypt from "bcrypt";
+import Figure from "./Figure.js";
 
 const User = sequelize.define(
   "user",
@@ -87,4 +88,7 @@ const User = sequelize.define(
   },
 );
 
+
+
 export default User;
+
