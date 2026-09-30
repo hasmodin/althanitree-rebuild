@@ -2,7 +2,7 @@
 
 <%- layout("layouts/admin-boiler") %>
 
-<!-- Load your external JS file -->
+<!-- Load external JS file -->
       <script src="/js/convertDate.js"></script>
 <section
   class="max-w-7xl mx-auto bg-white dark:bg-gray-800 rounded-2xl shadow-2xl overflow-hidden my-8"
@@ -11,7 +11,7 @@
   <!-- Header Banner -->
   <div class="bg-linear-to-r from-cyan-500 to-blue-600 px-6 py-6 text-center">
     <h1 class="text-xl sm:text-2xl text-white font-bold tracking-wide">
-     Update existing figure
+     <%= t('Update Figure') %>
     </h1>
   </div>
 
@@ -555,30 +555,22 @@
           ><%= t('Bio') %></label
         >
 
-<!-- Quill Editor Container -->
-<div class="bg-white dark:bg-gray-800 text-gray-900 dark:text-white rounded-lg border border-gray-300 dark:border-gray-600 overflow-hidden">
-  <!-- Added dir="rtl" and ql-rtl-editor class -->
-  <div id="editor-container" dir="rtl" class="min-h-80 text-right ql-rtl-editor"></div>
-</div>
+            <!-- Quill Editor Container -->
+            <div class="bg-white dark:bg-gray-800 text-gray-900 dark:text-white rounded-lg border border-gray-300 dark:border-gray-600 overflow-hidden">
+            <!-- Added dir="rtl" and ql-rtl-editor class -->
+            <div id="editor-container" dir="rtl" class="min-h-80 text-right ql-rtl-editor"></div>
+            </div>
 
-<!-- Hidden Textarea to capture HTML payload for backend POST request -->
-<textarea id="biography" name="profile" class="hidden"><%- figure && figure.profile ? figure.profile : '' %></textarea>
+
+            <!-- Hidden Textarea to capture HTML payload for backend POST request -->
+            <textarea id="biography" name="biography" class="hidden"><%- figure && figure.profile ? figure.profile : '' %></textarea>
+
       
       <!-- Form Actions -->
       <div
         class="flex items-center justify-end space-x-4 pt-4 border-t border-gray-200 dark:border-gray-700"
-        dir="auto"
-      >
-        <!-- <button
-          type="reset"
-          class="btn-secondary"
         >
-          Cancel
-        </button> -->
         <a href="/admin/figures" class="btn-secondary"><%= t('Cancel') %></a>
-
-       
-          
         <button
           type="submit"
           class="btn-primary"
@@ -587,23 +579,23 @@
         </button>
       </div>
     </form>
-    <div class="flex items-center justify-start gap-2">
+    <div class="flex items-center justify-start gap-2" dir="rtl">
             
     <!-- Delete Action -->
-          <form action="/admin/figures/<%= figure.id %>?_method=DELETE" method="POST" class="inline">
+          <form action="/admin/figures/<%= figure.id %>?_method=DELETE" method="POST">
             <button 
               type="submit" 
               class="px-2 py-1 bg-red-500 text-white rounded-md cursor-pointer hover:underline"
               title="Delete figure"
               onclick="return confirm('Are you sure you want to delete <%= figure.full_name %>?')"
             >
-              Delete
+             <%= t('Delete') %>
             </button>
           </form>
 
           <!-- children Modal for rearranging children order -->
           <div class="" x-data="{show:false}"  x-effect="document.body.classList.toggle('overflow-hidden', show)">
-            <button type="button" @click.prevent.stop="show=true" class="px-2 py-1 bg-amber-400 rounded-md text-white cursor-pointer hover:underline font-normal"> View Children </button>
+            <button type="button" @click.prevent.stop="show=true" class="px-2 py-1 bg-amber-400 rounded-md text-white cursor-pointer hover:underline font-normal"> <%= t('Children') %> </button>
 
             <%- include("./childrenModal"), {figure} %>
             </div>
@@ -612,6 +604,8 @@
 </section>
 
 <script>
+
+   
 
   // while updating figure in case you unchecked the checkbox, date will  delete, it won't save to the database
   document.getElementById('death_date_confirm').addEventListener('change', () => {

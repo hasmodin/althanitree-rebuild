@@ -8,7 +8,10 @@ await i18next
   .use(middleware.LanguageDetector)
   .init({
     fallbackLng: "ar", // Set Arabic as default fallback if desired
+    supportedLangs: ['en', 'ar'],
     preload: ["en", "ar"],
+    cleanCode: true,
+    // debug: true,
     backend: {
       
       loadPath: path.join(process.cwd(), "locales/{{lng}}/translation.json"),
@@ -18,7 +21,10 @@ await i18next
       lookupQuerystring: "lang", // URL switch format: ?lang=ar or ?lang=en
       lookupCookie: "lang",      // Cookie name stored in client browser
       caches: ["cookie"],
-      cookieMinutes: 10080,      // Persists language selection for 7 days
+     
+      cookieExpirationDate: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000), // Persists language selection for 7 days
+      cookieSameSite: "lax",
+ 
     },
   });
 

@@ -4,15 +4,7 @@
   
   <!-- Top Header Banner -->
   <div class="w-full px-6 py-4 bg-linear-to-r from-cyan-500 to-blue-600 flex flex-col sm:flex-row items-center justify-between gap-4">
-    <h1 class="text-white text-lg sm:text-xl font-bold tracking-wide">
-      Figures Management
-    </h1>
-    
-    <div>
-      <a href="/admin/figures/new" class="btn-primary">+ Add Figure</a>
-    </div>
-
-    <!-- Search Bar -->
+        <!-- Search Bar -->
     <div class="w-full sm:w-auto relative" dir="rtl">
         <form action="/admin/figures/search">
       <input 
@@ -24,6 +16,16 @@
       <button class="absolute -left-0.5 px-3 py-2 bg-linear-to-r from-cyan-500 to-blue-500 rounded-l-lg text-white hover:underline cursor-pointer z-9">Search</button>
        </form>
     </div>
+     <div>
+      <a href="/admin/figures/new" class="btn-primary">+ Add Figure</a>
+    </div>
+    <h1 class="text-white text-lg sm:text-xl font-bold tracking-wide">
+      Figures Management
+    </h1>
+    
+   
+
+
   </div>
 
   <!-- Full-Width List Stack -->
@@ -32,7 +34,21 @@
       <!-- Full-Width Figure Row -->
       <div class="w-full flex items-center justify-between px-5 py-3 bg-gray-50 dark:bg-gray-700/50 border border-gray-200 dark:border-gray-700 rounded-xl hover:bg-gray-700 transition-shadow">
         
-        <!-- LEFT SIDE: Action Buttons -->
+      
+
+        <!-- RIGHT SIDE: Photo & Full Name -->
+        <div class="flex items-center gap-4">
+                    <img 
+            src="<%= figure.profile_photo || '/images/default.jpg' %>" 
+            alt="<%= figure.full_name %>" 
+            class="w-10 h-10 sm:w-12 sm:h-12  object-cover border border-gray-300 rounded-lg dark:border-gray-600 shrink-0"
+          />
+          <h2 class="text-sm sm:text-base font-semibold text-gray-800 dark:text-gray-100 truncate text-right text-wrap">
+            <%= figure.full_name %>
+          </h2>
+
+        </div>
+          <!-- LEFT SIDE: Action Buttons -->
         <div class="flex items-center space-x-2 shrink-0">
           <!-- Edit Action -->
           <a 
@@ -64,17 +80,10 @@
           </form>
         </div>
 
-        <!-- RIGHT SIDE: Photo & Full Name -->
-        <div class="flex items-center gap-4">
-          <h2 class="text-sm sm:text-base font-semibold text-gray-800 dark:text-gray-100 truncate text-right text-wrap">
-            <%= figure.full_name %>
-          </h2>
-          <img 
-            src="<%= figure.profile_photo || '/images/default.jpg' %>" 
-            alt="<%= figure.full_name %>" 
-            class="w-10 h-10 sm:w-12 sm:h-12  object-cover border border-gray-300 rounded-lg dark:border-gray-600 shrink-0"
-          />
-        </div>
+
+
+
+
 
       </div>
     <% } %>

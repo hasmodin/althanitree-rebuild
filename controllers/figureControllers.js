@@ -49,6 +49,10 @@ export const createFigure = async (req, res) => {
 
 export const getFigures = async (req, res) => {
   try {
+    console.log('Detected Language:', req.language);
+  console.log('Cookies:', req.cookies);
+  console.log('Headers:', req.headers['accept-language']);
+  
     const page = parseInt(req.query.page, 10) || 1;
     const limit = 30;
     const offset = (page - 1) * limit;

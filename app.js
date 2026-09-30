@@ -11,6 +11,7 @@ import engine from "ejs-mate";
 import flash from "connect-flash";
 import session from "express-session";
 import methodOverride from "method-override";
+import cookieParser from "cookie-parser";
 import { connectionDB } from "./database/index.js";
 import { fileURLToPath } from "url";
 import { isLoggedIn } from "./middleware/isLoggedIn.js";
@@ -65,6 +66,9 @@ const sessionStore = new SequelizeStore({
 // create table in mysql automatically
  sessionStore.sync()
  
+// cookie parser
+app.use(cookieParser());
+
 //  initializing session
 const sessionOptions = {
   store: sessionStore,
@@ -83,6 +87,7 @@ app.use(session(sessionOptions));
 // middleware
 app.use(flash());
 app.use(methodOverride("_method"));
+
 app.use(middleware.handle(i18next));
 
 // sending locals variable to ejs files
@@ -92,7 +97,9 @@ app.use((req, res, next) => {
   res.locals.cloudFlare_site_key = process.env.CLOUDFLARE_SITE_KEY;
   res.locals.ADMIN_EMAIL = process.env.ADMIN_EMAIL;
   res.locals.t = req.t; // for translation
+  res.locals.currentLng = req.language || 'ar';
   res.locals.currUser = req.session.user;
+  res.locals.dir = 'rtl';
  
 
   next();

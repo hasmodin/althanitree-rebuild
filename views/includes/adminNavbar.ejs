@@ -3,25 +3,9 @@
 >
   <div class="container mx-auto px-4">
     <div class="flex items-center justify-between h-16">
-      <!-- Brand Logo -->
-      <a
-        href="http://localhost:8080"
-        class="text-lg font-bold text-gray-900 hover:text-blue-600 transition-colors dark:text-white"
-      >
-       <%= t('Al Thani Tree') %>
-      </a>
 
-      <!-- Hamburger Button (Visible on Mobile) -->
-      <button
-        id="mobile-menu-btn"
-        class="lg:hidden p-2 text-gray-700 hover:text-blue-600 focus:outline-none dark:text-white"
-        aria-label="Toggle Navigation"
-      >
-        <i class="fa-solid fa-bars text-xl" id="menu-icon"></i>
-      </button>
-
-      <!-- Desktop Navigation (Hidden on Mobile) -->
-      <nav class="hidden lg:flex lg:flex-row lg:items-center lg:gap-6">
+          <!-- Desktop Navigation (Hidden on Mobile) -->
+      <nav class="hidden lg:flex lg:flex-row lg:items-center lg:gap-6" dir="ltr">
         <!-- Family Tree Charts -->
         <div class="relative group">
           <button
@@ -198,6 +182,27 @@
           </div>
         </div>
       </nav>
+
+
+          <!-- Hamburger Button (Visible on Mobile) -->
+      <button
+        id="mobile-menu-btn"
+        class="lg:hidden p-2 text-gray-700 hover:text-blue-600 focus:outline-none dark:text-white"
+        aria-label="Toggle Navigation"
+      >
+        <i class="fa-solid fa-bars text-xl" id="menu-icon"></i>
+      </button>  
+      <!-- Brand Logo -->
+      <a
+        href="http://localhost:8080"
+        class="text-lg font-bold text-gray-900 hover:text-blue-600 transition-colors dark:text-white"
+      >
+       <%= t('Al Thani Tree') %>
+      </a>
+
+
+
+  
     </div>
 
     <!-- Mobile Navigation Drawer -->
