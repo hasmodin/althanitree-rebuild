@@ -7,7 +7,7 @@
     <h1
       class="text-2xl font-bold text-gray-800 mb-6 text-center dark:text-white"
     >
-      Update a Family Tree Chart
+      <%= t('Edit Family Tree Chart') %>
     </h1>
 
     <form
@@ -21,7 +21,7 @@
         <label
           for="name"
           class="block text-sm font-medium text-gray-700 mb-1 dark:text-white"
-          >Name</label
+          ><%= t('Name') %></label
         >
         <input
           type="text"
@@ -39,7 +39,7 @@
         <label
           for="caption"
           class="block text-sm font-medium text-gray-700 mb-1 dark:text-white"
-          >Caption</label
+          ><%= t('Caption') %></label
         >
         <input
           type="text"
@@ -64,7 +64,7 @@
         <label
           for="image"
           class="block text-sm font-medium text-gray-700 mb-1 dark:text-white"
-          >Diagram Image</label
+          ><%= t('Chart Image') %></label
         >
         <input
           type="file"
@@ -77,18 +77,18 @@
       </div>
 
       <!-- Actions Button Bar -->
-      <div class="flex items-center justify-end gap-3 pt-4">
+      <div class="flex items-center justify-start gap-3 pt-4">
         <a
           href="/admin/charts"
           class="px-5 py-2.5 bg-gray-100 hover:bg-gray-200 text-gray-700 font-medium text-sm rounded-lg transition-colors inline-block text-center"
         >
-          Cancel
+         <%= t('Cancel') %>
         </a>
         <button
           type="submit"
           class="cursor-pointer px-5 py-2.5 bg-linear-to-r from-cyan-500 to-blue-500 dark:bg-linear-to-r dark:from-cyan-500 dark:to-blue-500 text-white font-medium text-sm rounded-lg shadow transition-colors focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2"
         >
-          Update Chart
+        <%= t('Update Chart') %>
         </button>
       </div>
     </form>

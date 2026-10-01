@@ -867,6 +867,9 @@
   .border-transparent {
     border-color: transparent;
   }
+  .border-b-black {
+    border-bottom-color: var(--color-black);
+  }
   .bg-\[\#3F3A3A\] {
     background-color: #3F3A3A;
   }

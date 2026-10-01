@@ -167,8 +167,12 @@
             class="dark:bg-gray-800 absolute right-0 w-48 py-2 mt-1 bg-white rounded-lg shadow-xl border border-gray-100 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50"
           >
             <a
-              href="/admin/auths/change-password"
+              href="/admin/users"
               class="block px-4 py-2 text-sm text-gray-700 hover:bg-blue-50 hover:text-blue-600 transition-colors dark:text-white"
+              ><%= t('Manage User') %></a>
+            <a
+              href="/admin/auths/change-password"
+              class="block px-4 py-2 text-sm text-gray-700 border border-b-black hover:bg-blue-50 hover:text-blue-600 transition-colors dark:text-white"
               ><%= t('Reset Password') %></a
             >
             <form

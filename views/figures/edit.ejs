@@ -568,7 +568,7 @@
       
       <!-- Form Actions -->
       <div
-        class="flex items-center justify-end space-x-4 pt-4 border-t border-gray-200 dark:border-gray-700"
+        class="flex items-center justify-start space-x-4 pt-4 border-t border-gray-200 dark:border-gray-700"
         >
         <a href="/admin/figures" class="btn-secondary"><%= t('Cancel') %></a>
         <button
@@ -579,7 +579,7 @@
         </button>
       </div>
     </form>
-    <div class="flex items-center justify-start gap-2" dir="rtl">
+    <div class="flex items-center justify-start gap-2" >
             
     <!-- Delete Action -->
           <form action="/admin/figures/<%= figure.id %>?_method=DELETE" method="POST">

@@ -9,7 +9,7 @@
     <div class="p-6 border-b bg-linear-to-r from-cyan-500 to-blue-500 border-gray-100 dark:border-gray-700  dark:bg-linear-to-r dark:from-cyan-500 dar:to-blue-500  flex flex-col sm:flex-row sm:items-center justify-between gap-4">
       <div>
         <h1 class="text-2xl font-bold text-gray-900 dark:text-white tracking-wide">
-          Feedbacks
+         <%= t('Feedbacks') %>
         </h1>
         <p class="text-xs text-gray-500 dark:text-white mt-0.5">
           Manage user submissions and approval statuses
@@ -22,25 +22,25 @@
   href="/admin/feedbacks" 
   class="px-3.5 py-1.5 text-xs font-semibold rounded-lg transition-all <%= currentStatus === '' ? 'bg-white dark:bg-gray-800 text-gray-900 dark:text-white shadow-sm' : 'text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white' %>"
 >
-  All
+ <%= t('All') %>
 </a>
         <a
           href="/admin/feedbacks/status/new" 
           class="px-3.5 py-1.5 text-xs font-semibold rounded-lg text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white transition-colors <%= currentStatus === "new" ? 'active dark:bg-gray-800' : '' %>"
         >
-          New
+         <%= t('New') %>
         </a>
         <a 
           href="/admin/feedbacks/status/approved" 
           class="px-3.5 py-1.5 text-xs font-semibold rounded-lg text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white transition-colors <%= currentStatus === "approved" ? 'active dark:bg-gray-800' : '' %>"
         >
-          Approved
+        <%= t('Approved') %>
         </a>
         <a
           href="/admin/feedbacks/status/done" 
           class="px-3.5 py-1.5 text-xs font-semibold rounded-lg text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white transition-colors <%= currentStatus === "done" ? 'active dark:bg-gray-800' : '' %> "
         >
-          Done
+        <%= t('Done') %>
         </a>
       </nav>
     </div>
