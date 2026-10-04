@@ -5,7 +5,7 @@ import { deleteFromGoogle, uploadToGCS } from "../helper/helper.js";
 
 export const getChartIndex = async (req, res) => {
   try {
-    let charts = await Chart.findAll({ row: true });
+    let charts = await Chart.findAll({ raw: true });
     res.render("charts/index", { charts });
     //  console.log(charts)
   } catch (error) {
@@ -53,7 +53,7 @@ export const createChart = async (req, res) => {
       caption: req.body.caption,
       image: imageUrl,
     });
-    console.log(chart);
+    // console.log(chart);
     req.flash("successMsg", "Chart created successfully!");
     res.redirect("/admin/charts");
   } catch (error) {

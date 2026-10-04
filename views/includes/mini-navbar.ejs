@@ -1,3 +1,4 @@
+
 <section id="mini-nav" class="relative z-50 w-full p-4">
   <div class="flex items-center justify-end gap-2 text-xl mt-2">
     <!-- 1. Home Link -->
@@ -58,68 +59,8 @@
         class="fa-regular fa-envelope text-[#bd961f] opacity-75 hover:opacity-100"
       ></i>
     </a>
-
-    <!-- 5. Chart / Tree Dropdown Menu -->
-    <div class="group relative flex items-center">
-      <a href="#" class="transition-colors">
-        <img
-          src="/images/chart_icon.png"
-          alt="Chart icon"
-          class="h-6 w-6 object-contain text-[#bd961f] opacity-75 hover:opacity-100"
-        />
-      </a>
-
-      <!-- Dropdown List -->
-      <div
-        class="absolute right-0 top-full pt-2 hidden w-[70] flex-col rounded-lg border border-[#FFB700] bg-[#4D0526] py-2 text-white shadow-xl group-hover:flex"
-      >
-        <a
-          href="#"
-          class="px-4 py-1.5 text-sm hover:bg-[#3b041d] hover:text-[#FFB700]"
-          >Tree1</a
-        >
-        <a
-          href="#"
-          class="px-4 py-1.5 text-sm hover:bg-[#3b041d] hover:text-[#FFB700]"
-          >Tree2</a
-        >
-        <a
-          href="#"
-          class="px-4 py-1.5 text-sm hover:bg-[#3b041d] hover:text-[#FFB700]"
-          >Tree3</a
-        >
-        <a
-          href="#"
-          class="px-4 py-1.5 text-sm hover:bg-[#3b041d] hover:text-[#FFB700]"
-          >Tree4</a
-        >
-        <a
-          href="#"
-          class="px-4 py-1.5 text-sm hover:bg-[#3b041d] hover:text-[#FFB700]"
-          >Tree5</a
-        >
-        <a
-          href="#"
-          class="px-4 py-1.5 text-sm hover:bg-[#3b041d] hover:text-[#FFB700]"
-          >Tree6</a
-        >
-        <a
-          href="#"
-          class="px-4 py-1.5 text-sm hover:bg-[#3b041d] hover:text-[#FFB700]"
-          >Tree7</a
-        >
-        <a
-          href="#"
-          class="px-4 py-1.5 text-sm hover:bg-[#3b041d] hover:text-[#FFB700]"
-          >Tree8</a
-        >
-        <a
-          href="#"
-          class="px-4 py-1.5 text-sm hover:bg-[#3b041d] hover:text-[#FFB700]"
-          >Tree9</a
-        >
-      </div>
-    </div>
+      <!-- Chart modal -->
+    <%- include("chartTreeModal") %>
 
     <!-- 6. Admin User Link -->
    <%  if(currUser && currUser.type == "admin") { %>
@@ -132,3 +73,4 @@
    
   </div>
 </section>
+<script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>

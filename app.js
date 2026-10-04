@@ -1,8 +1,9 @@
-// import dotenv from "dotenv"
-// if(process.env.NODE_ENV !== "production") {
-//    dotenv.config();
-// }
-import "dotenv/config.js";
+import dotenv from "dotenv";
+
+if (process.env.NODE_ENV !== "production") {
+  dotenv.config();
+}
+
 
 
 import express from "express";
@@ -26,6 +27,7 @@ import i18next from "./config/i18n.js";
 import middleware from "i18next-http-middleware";
 import SequelizeStoreFactory from "connect-session-sequelize";
 import {sequelize} from "./database/index.js"
+import Chart from "./models/Charts.js";
 
 
 const app = express();
@@ -91,7 +93,7 @@ app.use(methodOverride("_method"));
 app.use(middleware.handle(i18next));
 
 // sending locals variable to ejs files
-app.use((req, res, next) => {
+app.use(async (req, res, next) => {
   res.locals.successMsg = req.flash("successMsg");
   res.locals.errMsg = req.flash("errMsg");
   res.locals.cloudFlare_site_key = process.env.CLOUDFLARE_SITE_KEY;
@@ -100,7 +102,9 @@ app.use((req, res, next) => {
   res.locals.currentLng = req.language || 'ar';
   res.locals.currUser = req.session.user;
   res.locals.dir = 'rtl';
- 
+  res.locals.charts = await Chart.findAll({raw: true}) || [];
+      // console.log("middleware charts :", res.locals.charts)
+  
 
   next();
 });
@@ -112,11 +116,12 @@ app.get("/landing", (req, res) => {
 
 // Redirect root URL directly to figure ID 1
 app.get('/', (req, res) => {
-  if(process.env.NODE_ENV !== "dev" || req.query.testLanding === "true") {
     if(!req.session.landed){
-       req.session.landed = true
+       req.session.landed = true;
+       return req.session.save((err) => {
+        if(err) console.log("Session save error: ", err);
         return res.redirect("/landing")
-    }
+       }); 
   }
   return res.redirect('/1');
 });
@@ -125,7 +130,7 @@ app.get('/', (req, res) => {
 app.get("/test-session", (req, res) => {
   req.session.test = "Session working!";
   res.send(
-    "Session set! Now check your browser Application tab for connect.sid.",
+    "Session set! Now check browser Application tab for connect.sid.",
   );
 });
 

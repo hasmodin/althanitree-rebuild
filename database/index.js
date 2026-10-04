@@ -1,3 +1,4 @@
+import "dotenv/config.js";
 import { Sequelize } from "sequelize";
 
 // Create instance outside so it can be exported and imported into models

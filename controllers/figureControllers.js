@@ -158,7 +158,7 @@ export const getEditForm = async (req, res) => {
     }
 
     // const dobHijiriFormatted = figure.dodEnglish ? moment(figure.dobEnglish).format('iYYYYY-iMM-iDD') : "";
-    // console.log(figure)
+    console.log(figure)
     res.render("figures/edit", { figure , });
   } catch (error) {
     console.log(error);
