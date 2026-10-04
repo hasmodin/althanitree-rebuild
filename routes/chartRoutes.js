@@ -12,6 +12,7 @@ import {
   deleteChart,
   updateChart
 } from "../controllers/chartControllers.js";
+import { is } from "zod/locales";
 
 // router.use( async (req, res, next) => {
 //   try {
@@ -25,11 +26,11 @@ import {
 //   }
 // })
 
-router.get("/", getChartIndex);
-router.get("/new", getNew);
-router.post("/", upload.single("image"), createChart);
-router.get("/:id/edit",  getEditForm);
-router.put("/:di", updateChart);
-router.delete("/:id", deleteChart)
+router.get("/", isLoggedIn, getChartIndex);
+router.get("/new", isLoggedIn, getNew);
+router.post("/", isLoggedIn, upload.single("image"), createChart);
+router.get("/:id/edit", isLoggedIn,  getEditForm);
+router.put("/:di",isLoggedIn, updateChart);
+router.delete("/:id", isLoggedIn, deleteChart)
 
 export default router;

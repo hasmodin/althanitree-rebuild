@@ -9,14 +9,15 @@ import {
   deleteFeedback,
   updateFeedback
 } from "../controllers/feedbackControllers.js";
+import { isLoggedIn } from "../middleware/isLoggedIn.js";
 
 
 router.get("/feedbacks", getFeedbackForm);
-router.post("/feedbacks", createFeedback)
-router.get("/admin/feedbacks", getAllFeedbacks);
+router.post("/feedbacks", isLoggedIn, createFeedback)
+router.get("/admin/feedbacks", isLoggedIn, getAllFeedbacks);
 router.get("/admin/feedbacks/status/:status", getFeedbackByStatus);
 router.get("/admin/feedbacks/:id/edit", getFeedbackById);
-router.put("/admin/feedbacks/:id", updateFeedback);
-router.delete("/admin/feedbacks/:id", deleteFeedback);
+router.put("/admin/feedbacks/:id", isLoggedIn, updateFeedback);
+router.delete("/admin/feedbacks/:id", isLoggedIn, deleteFeedback);
 
 export default router;
