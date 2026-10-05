@@ -542,9 +542,6 @@
   .max-h-\[75vh\] {
     max-height: 75vh;
   }
-  .max-h-\[85vh\] {
-    max-height: 85vh;
-  }
   .max-h-\[90vh\] {
     max-height: 90vh;
   }
@@ -593,9 +590,6 @@
   .w-24 {
     width: calc(var(--spacing) * 24);
   }
-  .w-32 {
-    width: calc(var(--spacing) * 32);
-  }
   .w-36 {
     width: calc(var(--spacing) * 36);
   }
@@ -604,9 +598,6 @@
   }
   .w-48 {
     width: calc(var(--spacing) * 48);
-  }
-  .w-64 {
-    width: calc(var(--spacing) * 64);
   }
   .w-fit {
     width: fit-content;
@@ -687,6 +678,9 @@
   }
   .grid-cols-1 {
     grid-template-columns: repeat(1, minmax(0, 1fr));
+  }
+  .grid-cols-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .flex-col {
     flex-direction: column;
@@ -928,6 +922,9 @@
   }
   .bg-\[\#FFB700\] {
     background-color: #FFB700;
+  }
+  .bg-\[rgb\(77\,5\,38\)\] {
+    background-color: rgb(77,5,38);
   }
   .bg-amber-300 {
     background-color: var(--color-amber-300);
@@ -1858,6 +1855,9 @@
     .sm\:grid-cols-3 {
       grid-template-columns: repeat(3, minmax(0, 1fr));
     }
+    .sm\:grid-cols-4 {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
     .sm\:flex-row {
       flex-direction: row;
     }
@@ -1982,17 +1982,11 @@
       grid-template-columns: repeat(4, minmax(0, 1fr));
     }
   }
-  .ltr\:right-0:where(:dir(ltr), [dir="ltr"], [dir="ltr"] *) {
-    right: 0px;
-  }
   .ltr\:left-0:where(:dir(ltr), [dir="ltr"], [dir="ltr"] *) {
     left: 0px;
   }
   .rtl\:right-0:where(:dir(rtl), [dir="rtl"], [dir="rtl"] *) {
     right: 0px;
-  }
-  .rtl\:left-0:where(:dir(rtl), [dir="rtl"], [dir="rtl"] *) {
-    left: 0px;
   }
   @media (prefers-color-scheme: dark) {
     .dark\:border-gray-500 {
